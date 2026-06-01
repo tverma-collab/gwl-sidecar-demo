@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Management System - Manage Reservation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pms: {
+              deep: '#0a4d44',
+              tealAccent: '#139fa8',
+              accentHover: '#07322c',
+              globalistBlue: '#0066cc',
+              bgLight: '#f4f7f6',
+              bgHighlight: '#e7f3f2',
+              borderLight: '#dbe5e3',
+              darkText: '#1e293b'
+            },
+            sf: {
+              blue: '#0176d3',
+              blueHover: '#015ba1',
+              navy: '#1b2a47',
+              grayBg: '#f3f3f3',
+              yellowBg: '#fffdf0',
+              yellowBorder: '#fbe9a6',
+              yellowText: '#82600e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Simple custom scrollbar for dashboard containers */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-pms-bgLight text-pms-darkText h-screen w-screen flex overflow-hidden antialiased">
+
+  <!-- ================= MAIN VIEWPORT CONTAINER ================= -->
+  <!-- Flex container housing the primary PMS layout and the full-height Salesforce side-car panel -->
+  <div class="flex-1 flex h-full w-full overflow-hidden relative">
+
+    <!-- LEFT: Entire Property Management System Layout (Header + Navigation + Body) -->
+    <!-- This wrapper dynamically shifts to the left as the Salesforce sidebar expands -->
+    <div id="pmsLayoutWrapper" class="flex-1 flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out">
+      
+      <!-- ================= TOP HEADER NAV ================= -->
+      <header class="bg-pms-deep text-white px-4 py-2.5 flex justify-between items-center shadow-md select-none shrink-0">
+        <div class="flex items-center space-x-6">
+          <!-- Customized Enterprise Logo -->
+          <div class="flex items-center space-x-2">
+            <div class="bg-white/15 p-1.5 rounded">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-bold tracking-wider text-xs sm:text-sm uppercase leading-none">Property Management System</span>
+              <span class="text-[9px] text-teal-200 uppercase tracking-widest mt-0.5">Cloud Platform</span>
+            </div>
+          </div>
+
+          <!-- Main Navigation Menu -->
+          <nav class="hidden xl:flex items-center space-x-1 text-xs font-medium text-teal-50">
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Client Relations</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Bookings</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded bg-white/15 transition-colors flex items-center space-x-1">
+              <span>Front Desk</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Inventory</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Financials</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Miscellaneous</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+              <span>Reports</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Header Actions / Date / Profile Info -->
+        <div class="flex items-center space-x-3 text-xs font-medium">
+          <div class="hidden md:flex items-center space-x-1 text-teal-100 bg-pms-accentHover/50 py-1 px-2.5 rounded border border-white/10">
+            <i class="fa-regular fa-calendar mr-1"></i>
+            <span>Friday, August 14, 2026</span>
+          </div>
+          
+          <!-- Profile Action Dropdown & Integrated Salesforce Browser App Button -->
+          <div class="flex items-center space-x-2 border-l border-white/20 pl-3">
+            <div class="w-7 h-7 rounded-full bg-teal-600 border border-teal-300 flex items-center justify-center font-bold text-white text-[11px] shrink-0">
+              JM
+            </div>
+            <div class="flex flex-col text-left">
+              <div class="flex items-center space-x-1.5">
+                <!-- Property Name Label -->
+                <span class="text-[11px] leading-tight hidden sm:inline-block font-semibold">Great Wolf Lodge Grapevine</span>
+                <span class="text-[11px] leading-tight sm:hidden font-semibold">GWL Grapevine</span>
+              </div>
+              <span class="text-[9px] text-teal-300">PWC_TMW</span>
+            </div>
+            
+            <!-- Standard dropdown caret arrow -->
+            <button class="text-teal-200 hover:text-white ml-1 mr-1">
+              <i class="fa-solid fa-caret-down text-xs"></i>
+            </button>
+
+            <!-- Compact Salesforce App toggle button positioned to the right of the dropdown arrow with the original cloud logo -->
+            <button onclick="toggleSalesforceSidecar()" class="w-[20px] h-[20px] bg-sf-blue hover:bg-sf-blueHover text-white rounded flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-all focus:outline-none shrink-0" title="Toggle Salesforce CRM Application Window">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Menu Button (Visible on smaller viewports) -->
+      <div class="xl:hidden bg-pms-deep/95 border-t border-white/10 text-white py-2 px-4 flex items-center justify-between text-xs shrink-0">
+        <span class="font-semibold text-teal-100">Property Nav Menu</span>
+        <button onclick="toggleMobileMenu()" class="text-white bg-white/10 px-2.5 py-1 rounded">
+          <i class="fa-solid fa-bars mr-1"></i> Browse Sections
+        </button>
+      </div>
+
+      <!-- Mobile Menu Links Panel (Hidden initially) -->
+      <div id="mobileMenuPanel" class="hidden xl:hidden bg-pms-deep text-white border-b border-teal-800 p-4 space-y-2 shrink-0">
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Client Relations</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Bookings</a>
+        <a href="#" class="block px-3 py-2 rounded bg-white/10 text-xs">Front Desk</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Inventory</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Financials</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Miscellaneous</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Reports</a>
+      </div>
+
+      <!-- ================= BREADCRUMBS & CONTEXT ACTIONS ================= -->
+      <div class="bg-white border-b border-gray-200 px-4 py-2 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs space-y-2 sm:space-y-0 shrink-0">
+        <!-- Breadcrumb -->
+        <div class="flex items-center space-x-1.5 text-gray-500 font-medium">
+          <span class="hover:text-pms-deep cursor-pointer">Home</span>
+          <span>/</span>
+          <span class="hover:text-pms-deep cursor-pointer">In House</span>
+          <span>/</span>
+          <span class="text-gray-800 font-semibold">Manage Reservation</span>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex items-center space-x-4 text-pms-deep font-semibold">
+          <button class="hover:underline flex items-center space-x-1">
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <span>Back to In House</span>
+          </button>
+          <button onclick="refreshPageSimulation()" class="hover:underline flex items-center space-x-1">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Page Refresh</span>
+          </button>
+          <button onclick="openHelpPanel()" class="hover:underline flex items-center space-x-1 text-blue-600">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Help</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= MAIN CONTENT WORKSPACE AREA ================= -->
+      <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside class="w-full lg:w-56 bg-white border-r border-gray-200 shrink-0 select-none overflow-y-auto">
+          <nav class="p-2 space-y-1">
+            <!-- Sidebar Navigation Buttons -->
+            <button onclick="selectSidebarTab('overview')" class="sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors">
+              <span>Overview</span>
+              <i class="fa-solid fa-angle-right opacity-40 text-[10px]"></i>
+            </button>
+
+            <button onclick="selectSidebarTab('stay-details')" class="sidebar-tab active-sidebar w-full text-left px-4 py-3 rounded text-xs font-bold flex items-center justify-between bg-pms-bgHighlight text-pms-deep border-l-[3px] border-pms-deep transition-colors">
+              <span>Stay Details</span>
+              <i class="fa-solid fa-angle-right text-[10px]"></i>
+            </button>
+
+            <button onclick="selectSidebarTab('notes')" class="sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors">
+              <span>Notes</span>
+              <i class="fa-solid fa-angle-right opacity-40 text-[10px]"></i>
+            </button>
+
+            <button onclick="selectSidebarTab('routing')" class="sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors">
+              <span>Routing Instructions</span>
+              <i class="fa-solid fa-angle-right opacity-40 text-[10px]"></i>
+            </button>
+
+            <button onclick="selectSidebarTab('payment')" class="sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors">
+              <span>Payment Instructions</span>
+              <i class="fa-solid fa-angle-right opacity-40 text-[10px]"></i>
+            </button>
+
+            <button onclick="selectSidebarTab('membership')" class="sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors">
+              <span>Membership</span>
+              <i class="fa-solid fa-angle-right opacity-40 text-[10px]"></i>
+            </button>
+          </nav>
+
+          <!-- Side Information Badge -->
+          <div class="m-4 p-3 bg-gray-50 rounded-lg border border-gray-200 mt-8 text-[11px] text-gray-500">
+            <p class="font-semibold text-gray-700 mb-1"><i class="fa-solid fa-circle-info mr-1 text-pms-deep"></i> Quick Tip</p>
+            Use the bottom panels to update VIP statuses, sources, and preferences for guest profiles. Click "Enroll Guest" to trigger loyalties.
+          </div>
+        </aside>
+
+        <!-- CENTER: Main Dashboard Content Area -->
+        <main class="flex-1 p-4 lg:p-6 space-y-4 overflow-y-auto h-full">
+          
+          <!-- Page Action Title Row -->
+          <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+            <h1 id="pageTitle" class="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight">Manage Reservation</h1>
+            
+            <!-- Enroll Guest Action Button -->
+            <button onclick="openEnrollModal()" class="bg-pms-deep hover:bg-pms-accentHover text-white px-4 py-1.5 rounded text-xs font-bold shadow-sm transition-all flex items-center space-x-1.5">
+              <i class="fa-solid fa-id-card"></i>
+              <span>Enroll Guest</span>
+            </button>
+          </div>
+
+          <!-- Verified Banner Alert -->
+          <div class="bg-blue-50 border-l-[3.5px] border-blue-500 text-blue-800 px-4 py-3 rounded flex items-center justify-between shadow-sm text-xs font-medium">
+            <div class="flex items-center space-x-2.5">
+              <div class="bg-blue-100 text-blue-600 p-1 rounded-full w-5 h-5 flex items-center justify-center">
+                <i class="fa-solid fa-circle-info text-[11px]"></i>
+              </div>
+              <span>Member account verified. Loyalty status: <strong class="font-semibold underline cursor-pointer">Voyager</strong>.</span>
+            </div>
+            <button class="text-blue-400 hover:text-blue-600 transition-colors">
+              <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+          </div>
+
+          <!-- ================= RESERVATION OVERVIEW CARD ================= -->
+          <section class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            
+            <!-- Header: Primary Guest Details -->
+            <div class="bg-gray-50 border-b border-gray-200 px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+              <div class="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
+                <div class="flex items-center space-x-2">
+                  <span id="overviewGuestName" class="text-lg font-bold text-gray-800">Lauren Bailey</span>
+                  <div class="flex items-center space-x-1 bg-gray-200 text-gray-600 rounded px-1.5 py-0.5 text-[10px] font-semibold">
+                    <i class="fa-solid fa-users mr-0.5"></i> 4
+                  </div>
+                  <button class="text-gray-400 hover:text-gray-600 transition-colors">
+                    <i class="fa-solid fa-circle-info text-sm"></i>
+                  </button>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-xs text-gray-500 font-medium">
+                  <span class="flex items-center"><i class="fa-solid fa-house mr-1 text-[11px]"></i> US</span>
+                  <span class="flex items-center"><i class="fa-regular fa-envelope mr-1 text-[11px]"></i> lbailey@example.com</span>
+                </div>
+              </div>
+
+              <!-- Quick Actions & KPIs -->
+              <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-semibold">
+                <div class="text-left">
+                  <span class="block text-[9px] text-gray-400 uppercase tracking-wider">Confirmation Number</span>
+                  <span class="text-gray-700 font-bold text-sm">610903</span>
+                </div>
+                <div class="text-left">
+                  <span class="block text-[9px] text-gray-400 uppercase tracking-wider">Status</span>
+                  <span class="text-pms-globalistBlue hover:underline cursor-pointer text-sm font-bold">Voyager</span>
+                </div>
+                <div class="text-left">
+                  <span class="block text-[9px] text-gray-400 uppercase tracking-wider">Property</span>
+                  <span class="text-gray-700 text-sm">Great Wolf Lodge Grapevine</span>
+                </div>
+                <div class="text-left bg-gray-100 px-3 py-1.5 rounded border border-gray-200">
+                  <span class="block text-[9px] text-gray-400 uppercase tracking-wider leading-none mb-0.5">Balance</span>
+                  <span class="text-red-600 font-bold text-sm" id="overviewBalance">1,124.35 USD</span>
+                </div>
+
+                <!-- "I Want To..." Dropdown Block -->
+                <div class="relative inline-block text-left">
+                  <button onclick="toggleQuickMenu()" id="quickActionsBtn" class="bg-pms-deep hover:bg-pms-accentHover text-white px-4 py-2 rounded text-xs font-bold transition-all flex items-center space-x-1">
+                    <span>I Want To...</span>
+                    <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                  </button>
+                  
+                  <!-- Dropdown Panel -->
+                  <div id="quickActionsDropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-white rounded-md shadow-lg border border-gray-200 py-1 z-30 text-xs text-gray-700 font-medium animate-fadeIn">
+                    <button onclick="triggerDemoAction('Check In')" class="w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center"><i class="fa-solid fa-door-open w-5 text-green-600"></i> Check In Guest</button>
+                    <button onclick="triggerDemoAction('Change Room')" class="w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center"><i class="fa-solid fa-exchange-alt w-5 text-blue-500"></i> Assign / Change Room</button>
+                    <button onclick="triggerDemoAction('Post Charges')" class="w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center"><i class="fa-solid fa-dollar-sign w-5 text-amber-600"></i> Post Charges</button>
+                    <button onclick="triggerDemoAction('Print Folio')" class="w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center"><i class="fa-solid fa-print w-5 text-purple-600"></i> Print Folio</button>
+                    <div class="border-t border-gray-100 my-1"></div>
+                    <button onclick="triggerDemoAction('Add Wakeup')" class="w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center"><i class="fa-solid fa-clock w-5 text-gray-500"></i> Set Wakeup Call</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Expandable Reservation Section -->
+            <div id="collapsibleOverviewPanel" class="px-4 sm:px-6 py-5 transition-all duration-300">
+              
+              <!-- Show Less Trigger -->
+              <div class="flex items-center justify-between mb-4 border-b border-gray-100 pb-2">
+                <button onclick="toggleOverviewCollapse()" class="text-[11px] text-pms-deep font-bold hover:underline uppercase tracking-wider flex items-center space-x-1">
+                  <i id="collapseAngleIcon" class="fa-solid fa-chevron-up"></i>
+                  <span id="collapseText">Show Less</span>
+                </button>
+              </div>
+
+              <!-- Main Inner Grid -->
+              <div id="overviewGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Dates Segment -->
+                <div class="space-y-4">
+                  <!-- Arrival Info -->
+                  <div class="flex items-start space-x-3">
+                    <div class="flex flex-col items-center justify-center bg-gray-50 border border-gray-200 rounded p-1.5 w-12 text-center shrink-0">
+                      <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">ARR</span>
+                      <span class="text-sm font-bold text-gray-800">08-14</span>
+                    </div>
+                    <div class="text-xs">
+                      <span class="block text-gray-400 text-[10px] uppercase font-semibold">Arrival</span>
+                      <span id="ovArrivalDate" class="font-bold text-gray-700 text-sm">08-14-2026</span>
+                      <span class="block text-[10px] text-gray-400 mt-0.5">Stay Type: Standard</span>
+                    </div>
+                  </div>
+
+                  <!-- Departure Info -->
+                  <div class="flex items-start space-x-3">
+                    <div class="flex flex-col items-center justify-center bg-gray-50 border border-gray-200 rounded p-1.5 w-12 text-center shrink-0">
+                      <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">DEP</span>
+                      <span class="text-sm font-bold text-gray-800">08-18</span>
+                    </div>
+                    <div class="text-xs">
+                      <span class="block text-gray-400 text-[10px] uppercase font-semibold">Departure</span>
+                      <span id="ovDepartureDate" class="font-bold text-gray-700 text-sm">08-18-2026</span>
+                      <span class="block text-[10px] text-gray-400 mt-0.5">Nights Count: 4 Nights</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Room Configuration Column -->
+                <div class="text-xs space-y-3.5 border-l border-gray-100 pl-4 md:pl-0 lg:border-l-0 lg:pl-0">
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Room Type to Charge</span>
+                    <span class="font-bold text-gray-700 text-sm">NDD1 <span class="text-[10px] text-emerald-600 bg-emerald-50 px-1 py-0.5 rounded ml-1">(CHARGED)</span></span>
+                  </div>
+                  
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Room</span>
+                    <div class="flex items-center space-x-1.5 mt-0.5">
+                      <span class="bg-red-600 text-white font-bold text-xs px-2.5 py-1 rounded inline-flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-door-closed mr-1"></i> <span id="ovRoomNumber">212</span>
+                      </span>
+                      <span class="text-[10px] text-red-500 font-semibold bg-red-50 px-1.5 py-0.5 rounded">Dirty / Occupied</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Rate Code</span>
+                    <span class="font-bold text-gray-700 text-sm">RROD</span>
+                  </div>
+                </div>
+
+                <!-- Rate Pricing Column -->
+                <div class="text-xs space-y-3.5 border-l border-gray-100 pl-4 lg:border-l-0 lg:pl-0">
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Rate</span>
+                    <span id="ovRatePrice" class="font-extrabold text-gray-800 text-base">199.00 USD</span>
+                  </div>
+
+                  <div class="flex items-center space-x-2">
+                    <input type="checkbox" id="fixedRate" checked disabled class="w-4.5 h-4.5 text-pms-deep border-gray-300 rounded focus:ring-pms-deep">
+                    <label for="fixedRate" class="text-[11px] font-bold text-gray-700">Fixed Rate</label>
+                  </div>
+
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Block Code</span>
+                    <span class="font-medium text-gray-400 text-sm">--</span>
+                  </div>
+                </div>
+
+                <!-- Card: Membership Status -->
+                <div class="bg-pms-tealAccent text-white rounded-lg p-4 relative overflow-hidden shadow-sm flex flex-col justify-between">
+                  <!-- Grid Backdrop Graphic -->
+                  <div class="absolute right-0 bottom-0 opacity-10">
+                    <i class="fa-solid fa-award text-9xl translate-x-10 translate-y-10"></i>
+                  </div>
+
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="text-xs uppercase tracking-widest font-bold text-teal-100">Membership Level</h3>
+                      <p class="text-lg font-black tracking-tight mt-0.5" id="pmsMembershipText">Voyager</p>
+                    </div>
+                    <button class="text-white/80 hover:text-white transition-colors">
+                      <i class="fa-solid fa-gear"></i>
+                    </button>
+                  </div>
+
+                  <div class="mt-4 pt-4 border-t border-white/20">
+                    <span class="block text-[9px] text-teal-100 uppercase font-medium">Membership Number</span>
+                    <span class="font-bold text-sm tracking-wider" id="ovMembershipNumber">882944102</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ================= PRIMARY WORKSPACE TABS ================= -->
+          <section class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            
+            <!-- Tab Navigation Bar -->
+            <div class="bg-gray-100 border-b border-gray-200 flex flex-wrap text-xs select-none">
+              <button onclick="selectMiddleTab('stay')" class="middle-tab px-4 py-3 font-bold border-r border-gray-200 border-b-2 border-b-pms-deep bg-white text-pms-deep transition-all">
+                Stay Details
+              </button>
+              <button onclick="selectMiddleTab('confirmation')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Confirmation Letters
+              </button>
+              <button onclick="selectMiddleTab('daily')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Daily Details
+              </button>
+              <button onclick="selectMiddleTab('references')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                External References
+              </button>
+              <button onclick="selectMiddleTab('inventory')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Item Inventory
+              </button>
+              <button onclick="selectMiddleTab('linked')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Linked Reservation
+              </button>
+              <button onclick="selectMiddleTab('packages')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-r border-gray-200 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Packages
+              </button>
+              <button onclick="selectMiddleTab('transportation')" class="middle-tab px-4 py-3 font-semibold text-gray-600 border-b-2 border-b-transparent hover:bg-gray-50 transition-all">
+                Transportation
+              </button>
+            </div>
+
+            <!-- Tab Body Context Window -->
+            <div class="p-4 sm:p-6">
+              <div id="middleTabContent" class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs">
+                
+                <!-- Notifications Card Group (Left Content Column) -->
+                <div class="space-y-4">
+                  <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+                    <i class="fa-regular fa-bell text-gray-400 text-sm"></i>
+                    <h4 class="font-bold text-gray-700 uppercase tracking-wider">Notifications</h4>
+                  </div>
+
+                  <!-- No Active Alerts Alert Box -->
+                  <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-md flex items-center space-x-2 font-medium">
+                    <i class="fa-regular fa-circle-check text-emerald-600 text-base"></i>
+                    <span>No Active Alerts</span>
+                  </div>
+
+                  <!-- Interactive Services Link Grid -->
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
+                    <a href="#" onclick="mockLinkClick('Attachments')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Attachments</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">View Files (0)</span>
+                    </a>
+                    <a href="#" onclick="mockLinkClick('Guest Messages')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Guest Messages</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">Inbox Transcripts</span>
+                    </a>
+                    <a href="#" onclick="mockLinkClick('Housekeeping')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Housekeeping</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">Set Status</span>
+                    </a>
+                    <a href="#" onclick="mockLinkClick('Notes')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Notes</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">Review Instructions</span>
+                    </a>
+                    <a href="#" onclick="mockLinkClick('Traces')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Traces</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">Set Task Alerts</span>
+                    </a>
+                    <a href="#" onclick="mockLinkClick('Wakeup Call')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                      <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Wakeup Call</span>
+                      <span class="text-[10px] text-gray-400 mt-0.5">Configure Schedule</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Billing & Profile Group (Right Content Column) -->
+                <div class="space-y-4 border-l border-gray-100 pl-0 md:pl-8">
+                  <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+                    <i class="fa-regular fa-address-card text-gray-400 text-sm"></i>
+                    <h4 class="font-bold text-gray-700 uppercase tracking-wider">Billing & Profile</h4>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Billing Card Area -->
+                    <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2.5">
+                      <h5 class="font-bold text-gray-400 text-[10px] uppercase tracking-wider">Billing</h5>
+                      <div class="space-y-1">
+                        <a href="#" onclick="mockLinkClick('Deposit / Cancellation')" class="block text-pms-deep font-bold hover:underline">Deposit / Cancellation (0)</a>
+                        <a href="#" onclick="mockLinkClick('Payment Instructions')" class="block text-pms-deep font-bold hover:underline">Payment Instructions</a>
+                      </div>
+                    </div>
+
+                    <!-- Profile Card Area -->
+                    <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2.5">
+                      <h5 class="font-bold text-gray-400 text-[10px] uppercase tracking-wider">Profile</h5>
+                      <div class="space-y-1">
+                        <a href="#" onclick="mockLinkClick('Communication Preferences')" class="block text-pms-deep font-bold hover:underline">Communication (1)</a>
+                        <a href="#" onclick="mockLinkClick('Future & Past Stays History')" class="block text-pms-deep font-bold hover:underline">Future & Past Stays (4)</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= LOWER COMPONENT PANELS ================= -->
+          <section class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            
+            <!-- Tab Bar with Section Controls -->
+            <div class="bg-gray-100 px-4 py-2 border-b border-gray-200 flex justify-between items-center text-xs select-none">
+              <div class="flex items-center space-x-1.5">
+                <button class="bg-white text-pms-deep border border-gray-200 font-bold px-3 py-1.5 rounded shadow-sm">
+                  Front Desk
+                </button>
+                <button onclick="configureMyPanels()" class="text-gray-500 hover:text-gray-700 px-3 py-1.5 rounded font-medium flex items-center space-x-1">
+                  <span>My Panels</span>
+                  <i class="fa-solid fa-gear text-[10px]"></i>
+                </button>
+              </div>
+              <span class="text-gray-400 text-[10px]">Customize layout panel view</span>
+            </div>
+
+            <!-- Section Collapsible Block: Stay Details Form -->
+            <div class="border-b border-gray-200">
+              <!-- Section Action Title Header -->
+              <div class="bg-slate-800 text-white px-4 py-3 flex justify-between items-center select-none">
+                <div class="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+                  <i class="fa-solid fa-hotel text-slate-400"></i>
+                  <span>Stay Details</span>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-xs">
+                  <!-- Action Controls Inside Header -->
+                  <button onclick="openEditReservationModal()" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-2.5 py-1 rounded transition-colors">
+                    Edit
+                  </button>
+                  <button onclick="triggerDemoAction('Edit with Look To Book')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-2.5 py-1 rounded transition-colors hidden sm:inline-block">
+                    Edit with Look To Book
+                  </button>
+                  <button onclick="triggerDemoAction('Edit Daily Details')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-2.5 py-1 rounded transition-colors hidden sm:inline-block">
+                    Edit Daily Details
+                  </button>
+                  <button onclick="toggleBottomSection()" class="text-slate-300 hover:text-white pl-2">
+                    <i id="bottomPanelAngleIcon" class="fa-solid fa-minus text-sm"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section Sub-Navigation Tabs inside panel content -->
+              <div id="bottomSectionBody">
+                <div class="bg-slate-50 border-b border-gray-200 px-4 py-2 flex text-[11px] font-semibold select-none">
+                  <button class="border-b-2 border-pms-deep text-pms-deep px-3 py-1 font-bold">
+                    Stay Details
+                  </button>
+                  <button onclick="triggerDemoAction('Switch Sub Details')" class="text-gray-500 hover:text-gray-800 px-3 py-1 font-medium ml-1">
+                    Daily Details
+                  </button>
+                </div>
+
+                <!-- Content Area of Stay Details Panel -->
+                <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                  
+                  <!-- Segment: Guest Profile -->
+                  <div class="space-y-3 p-4 bg-gray-50 border border-gray-200/60 rounded-lg">
+                    <span class="block text-[10px] text-gray-400 uppercase tracking-widest font-bold">Guest Profile</span>
+                    <div class="space-y-2">
+                      <div>
+                        <label class="block text-gray-400 text-[10px] mb-0.5">Guest Profile Name</label>
+                        <p class="font-bold text-gray-700 text-sm" id="detailProfileName">Lauren Bailey</p>
+                      </div>
+                      <div>
+                        <label class="block text-gray-400 text-[10px] mb-0.5">VIP Status</label>
+                        <p class="font-bold text-red-600 inline-flex items-center bg-red-50 px-2 py-0.5 rounded text-xs border border-red-100">
+                          <i class="fa-solid fa-crown mr-1"></i> High Profile
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Segment: Market & Source -->
+                  <div class="space-y-3 p-4 bg-gray-50 border border-gray-200/60 rounded-lg">
+                    <span class="block text-[10px] text-gray-400 uppercase tracking-widest font-bold">Market & Source</span>
+                    <div class="space-y-2">
+                      <div>
+                        <label class="block text-gray-400 text-[10px] mb-0.5">Market</label>
+                        <p id="detailMarket" class="font-bold text-gray-700 text-sm">Market: Leisure</p>
+                      </div>
+                      <div>
+                        <label class="block text-gray-400 text-[10px] mb-0.5">Source</label>
+                        <p id="detailSource" class="font-bold text-gray-700 text-sm">Source: GDS</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Segment: Preferences -->
+                  <div class="space-y-3 p-4 bg-gray-50 border border-gray-200/60 rounded-lg">
+                    <span class="block text-[10px] text-gray-400 uppercase tracking-widest font-bold">Preferences</span>
+                    <div class="space-y-2">
+                      <div>
+                        <label class="block text-gray-400 text-[10px] mb-0.5">Assigned Preferences</label>
+                        <p id="detailPreferences" class="font-bold text-gray-700 text-sm leading-relaxed">High Floor, Away from Elevator</p>
+                      </div>
+                      <div class="pt-1">
+                        <button onclick="openEditReservationModal()" class="text-pms-deep font-semibold hover:underline flex items-center space-x-1 text-[11px]">
+                          <i class="fa-regular fa-pen-to-square"></i>
+                          <span>Modify Preferences</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+      </div>
+
+    </div>
+
+    <!-- ================= SALESFORCE SIDE-CAR PANEL ================= -->
+    <!-- Full-height sidebar alongside the PMS panel, shifting the left application side when open -->
+    <aside id="salesforceSidecar" class="h-full w-full lg:w-[350px] bg-sf-grayBg shrink-0 flex flex-col overflow-y-auto select-none transition-all duration-300 ease-in-out shadow-2xl relative border-l border-gray-200">
+      
+      <!-- Close Salesforce Sidecar Toggle Button -->
+      <button onclick="toggleSalesforceSidecar()" class="absolute top-3 right-3 text-white/80 hover:text-white bg-black/20 hover:bg-black/30 rounded-full p-1.5 z-20 transition-all text-xs flex items-center justify-center w-6 h-6" title="Close Salesforce Sidecar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Sidecar Content Body -->
+      <div class="p-4 space-y-4">
+        
+        <!-- CARD 1: CRM Lauren Bailey Overview -->
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200">
+          
+          <!-- Banner Header -->
+          <div class="bg-sf-navy text-white px-4 py-3.5 flex justify-between items-center">
+            <h2 id="sfHeaderName" class="text-base font-bold tracking-tight text-white leading-tight">Lauren Bailey</h2>
+            <!-- Minor UI Salesforce cloud dot decoration -->
+            <span class="w-2.5 h-2.5 bg-sky-400 rounded-full" title="Active Contact Session"></span>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="p-4 space-y-3 text-xs">
+            <!-- Row: Email -->
+            <div class="flex items-start space-x-3">
+              <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
+                <i class="fa-regular fa-envelope text-sm"></i>
+              </div>
+              <div>
+                <span class="block text-[10px] text-gray-400 font-medium">Email</span>
+                <span id="sfEmailText" class="font-bold text-gray-800 break-all leading-tight">lbailey@example.com</span>
+              </div>
+            </div>
+
+            <!-- Row: Location & Trip Purpose -->
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div class="flex items-start space-x-3">
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
+                  <i class="fa-solid fa-location-dot text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-gray-400 font-medium">Location</span>
+                  <span class="font-bold text-gray-800 leading-tight">Grapevine, TX</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
+                  <i class="fa-solid fa-umbrella text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-gray-400 font-medium">Trip Purpose</span>
+                  <span class="font-bold text-gray-800 leading-tight">Birthday</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row: Status & Points -->
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div class="flex items-start space-x-3">
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
+                  <i class="fa-regular fa-star text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-gray-400 font-medium">Voyager Status</span>
+                  <span id="sfStatusText" class="font-bold text-gray-800 leading-tight">Member</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
+                  <i class="fa-regular fa-heart text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-gray-400 font-medium">Voyager Points</span>
+                  <span class="font-bold text-gray-800 leading-tight">25</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Highlights Box: Golden Yellow Box -->
+            <div class="bg-sf-yellowBg border border-sf-yellowBorder rounded-lg p-3 mt-4 flex items-start space-x-2.5">
+              <div class="text-emerald-600 mt-0.5 shrink-0">
+                <div class="w-4 h-4 rounded-full border border-emerald-500 bg-emerald-50 flex items-center justify-center">
+                  <i class="fa-solid fa-check text-[9px]"></i>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="block font-bold text-gray-800 text-xs">No Open Cases</span>
+                <span class="block text-[9px] font-bold text-sf-yellowText tracking-wider uppercase">Most Recent Case</span>
+                <!-- Updated underline style for link and modified status with target closed date -->
+                <span class="block text-[11px] text-gray-500 font-semibold leading-tight">
+                  <span class="underline text-sky-600 hover:text-sky-800 cursor-pointer">Billing Dispute</span> 
+                  <span class="text-gray-300 mx-1">•</span> 
+                  <span class="text-gray-600">Closed June 8, 2026</span>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 2: Next Best Actions Banner -->
+        <div class="space-y-3">
+          <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider pl-1">Next Best Action</h3>
+
+          <!-- ACTION CARD 1: Birthday Celebration -->
+          <div id="nbaCard1" class="bg-white rounded-lg border border-gray-200 p-4 space-y-4 shadow-sm transition-all duration-300">
+            <!-- Embedded Circle Emblems Vector -->
+            <div class="flex justify-center">
+              <div class="w-16 h-16 rounded-full border-[3px] border-slate-700/10 flex items-center justify-center p-1 bg-white">
+                <div class="w-full h-full rounded-full border-[3px] border-slate-800/95 bg-white flex items-center justify-center shadow-inner relative">
+                  <!-- Birthday Cake Cupcake SVG Logo Vector -->
+                  <svg class="w-8 h-8 text-slate-800" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12,2A1,1,0,0,0,11,3V5H13V3A1,1,0,0,0,12,2M12,6c-2.76,0-5,1-5,3v1H17V9C17,7,14.76,6,12,6M6,11l1.5,8.5A2,2,0,0,0,9.5,21h5a2,2,0,0,0,2-1.5L18,11H6Z"/>
+                  </svg>
+                  <!-- Sparkles/confetti decorative marks -->
+                  <span class="absolute top-1 left-2 w-1 h-1 bg-sky-400 rounded-full animate-ping"></span>
+                  <span class="absolute bottom-1.5 right-2 w-1.5 h-1.5 bg-amber-400 rounded-full animate-bounce"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copy Text Block -->
+            <div class="text-center space-y-1.5 text-xs">
+              <h4 class="font-bold text-slate-800 text-[13px] leading-snug">Guest Birthday Celebration</h4>
+              <p class="text-gray-500 text-[11px] leading-relaxed">Wish the guest a happy birthday and thank them for celebrating a birthday at a Great Wolf Lodge location.</p>
+            </div>
+
+            <!-- Complete Pill Button -->
+            <div class="pt-1">
+              <button onclick="completeNbaAction('nbaCard1', 'Guest Birthday Celebration')" class="w-full py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-xs transition-colors shadow-sm text-center tracking-wide block">
+                Complete
+              </button>
+            </div>
+          </div>
+
+          <!-- ACTION CARD 2: Voyager Club Promotion -->
+          <div id="nbaCard2" class="bg-white rounded-lg border border-gray-200 p-4 space-y-4 shadow-sm transition-all duration-300">
+            <!-- Custom Graphic Recreation of VOYAGERS CLUB -->
+            <div class="flex flex-col items-center justify-center py-2 select-none">
+              <!-- Stylized Green Slab-serif Custom Text logo -->
+              <span class="text-emerald-600 font-black tracking-tighter text-2xl italic leading-none" style="font-family: 'Impact', 'Arial Black', sans-serif;">VOYAGERS</span>
+              <span class="text-[9px] font-bold tracking-[0.45em] text-slate-800 leading-none mt-1 uppercase pl-1">Club</span>
+            </div>
+
+            <!-- Copy Text Block -->
+            <div class="text-center space-y-1.5 text-xs">
+              <h4 class="font-bold text-slate-800 text-[13px] leading-snug">Voyagers Club Member</h4>
+              <p class="text-gray-500 text-[11px] leading-relaxed">Thank the guest for their loyalty. Let them know they are earning points for every stay.</p>
+            </div>
+
+            <!-- Complete Pill Button -->
+            <div class="pt-1">
+              <button onclick="completeNbaAction('nbaCard2', 'Voyagers Club Promotion')" class="w-full py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-xs transition-colors shadow-sm text-center tracking-wide block">
+                Complete
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= RECOMMENDED UPSELL OFFERS SECTION ================= -->
+        <!-- Live-linked offers that update the guest's folio balance dynamically upon validation click -->
+        <div class="space-y-3">
+          <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider pl-1">Recommended Upsell Offers</h3>
+          
+          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 space-y-3.5">
+            
+            <!-- Styled Offers Header -->
+            <div class="flex items-center justify-between pb-2 border-b border-gray-150">
+              <div class="flex items-center space-x-2">
+                <div class="bg-teal-600 text-white rounded-full w-7 h-7 flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-clipboard-list text-xs"></i>
+                </div>
+                <h4 class="text-sm font-bold text-slate-800">Offers</h4>
+              </div>
+            </div>
+
+            <!-- Compact Date & Filter selectors -->
+            <div class="flex items-center space-x-1.5 text-[10px] text-gray-600 font-semibold select-none">
+              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
+                <span>Jun 1, 2026</span>
+                <i class="fa-regular fa-calendar ml-1 text-gray-400"></i>
+              </div>
+              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
+                <span>Jun 8, 2026</span>
+                <i class="fa-regular fa-calendar ml-1 text-gray-400"></i>
+              </div>
+              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
+                <span>All</span>
+                <i class="fa-solid fa-sort-down ml-1 text-gray-400 -translate-y-0.5"></i>
+              </div>
+            </div>
+
+            <!-- Custom Navigation Tabs with red highlight line -->
+            <div class="flex border-b border-gray-200 text-[11px] font-semibold text-gray-500 select-none">
+              <button onclick="selectOfferTab(event, 'mon')" class="offer-tab px-2.5 py-1.5 text-red-600 border-b-2 border-red-500 font-bold transition-all">Monday, 6/1</button>
+              <button onclick="selectOfferTab(event, 'tue')" class="offer-tab px-2.5 py-1.5 border-b-2 border-transparent hover:text-gray-800 transition-all">Tuesday, 6/2</button>
+              <button onclick="selectOfferTab(event, 'wed')" class="offer-tab px-2.5 py-1.5 border-b-2 border-transparent hover:text-gray-800 transition-all">Wednesday, 6/3</button>
+              <button class="px-2 py-1.5 hover:text-gray-800 flex items-center">
+                <span>More</span>
+                <i class="fa-solid fa-chevron-down ml-1 text-[8px]"></i>
+              </button>
+            </div>
+
+            <!-- Offer Cards Container -->
+            <div class="space-y-3.5 max-h-[380px] overflow-y-auto pr-0.5">
+              
+              <!-- Offer Card 1 (Monday, 6/1) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Adventure Pass (Recommended) | $149.99</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes unlimited access to Howlers Peak Ropes Course during your stay, unlimited access to Climbing Wall during your stay, unlimited games of bowling at Ten Paw Alley, and unlimited rounds of Howl in One Mini Golf</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Adventure Pass', 149.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 2 (Monday, 6/1) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Birthday Bash (Recommended) | $89.99</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes birthday door decoration and card in suite, two themed birthday balloons and three paw print balloons, one $30 Hungry as a Wolf dining credit, birthday cake (1/4 sheet), "Best Birthday Ever" themed plates, cups and napkins for 4, and one $40 Paw Points game card</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Birthday Bash', 89.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 3 (Monday, 6/1) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Paw Pass | $69.99</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one MagiQuest game, choice of Vellara Wand, standard Wand Mod, or Magi belt, one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one Paw Points game card for Northern Lights Arcade ($5), one leather treaty wristband</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Paw Pass', 69.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 4 (Monday, 6/1) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Premium Late Checkout | $99.00</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">2pm checkout on departure date</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Premium Late Checkout', 99.00)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 5 (Tuesday, 6/2) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Pup Pass | $110.00</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one Build a Bear animal (outfit not included), one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one Paw Points game card for Northern Lights Arcade ($5)</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Pup Pass', 110.00)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 6 (Tuesday, 6/2) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Wolf Pass | $79.99</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one MagiQuest game, choice of Vellara Wand, standard Wand Mod, or Magi belt, one Paw Points game card for Northern Lights Arcade ($5), one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one game of bowling at Ten Paw Alley, single climb admission to Howler's Peak Ropes Course, double climb admission to Rustic Ridge Climbing Wall, one game at Howl-in-One-Mini Golf, one Oliver's Mining Co. Experience, one Pair of Great Wolf Swim Goggles</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Wolf Pass', 79.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offer Card 7 (Tuesday, 6/2) -->
+              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
+                <div class="text-xs">
+                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Wolf Wakeup Breakfast | $17.99</h5>
+                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Cost is per person. Breakfast is served every morning for at least 3 hours. Gratuity and non-alcoholic beverage included in price. Ages 3 and under eat free with package purchase. Package cannot be combined with other breakfast promotions.</p>
+                </div>
+                <div class="pt-1">
+                  <button onclick="addOfferToReservation('Wolf Wakeup Breakfast', 17.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
+                    Add to Reservation
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ================= DIALOG MODALS (INTERACTIVE WORKFLOWS) ================= -->
+
+  <!-- Modal A: Enroll New Guest Loyalty Program -->
+  <div id="enrollGuestModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden border border-gray-200 animate-scaleUp">
+      <!-- Modal Header -->
+      <div class="bg-pms-deep text-white px-5 py-4 flex justify-between items-center">
+        <h3 class="font-bold text-sm uppercase tracking-wide flex items-center space-x-2">
+          <i class="fa-solid fa-award text-teal-300"></i>
+          <span>Enroll New Guest Loyalty Member</span>
+        </h3>
+        <button onclick="closeEnrollModal()" class="text-teal-200 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <!-- Modal Form -->
+      <form onsubmit="handleEnrollSubmit(event)" class="p-5 space-y-4 text-xs">
+        <div>
+          <label class="block text-gray-500 font-bold mb-1">Guest Full Name</label>
+          <input type="text" id="enrollName" required placeholder="e.g. John Doe" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Loyalty Tier Level</label>
+            <select id="enrollTier" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium bg-white">
+              <option value="Voyager">Voyager</option>
+              <option value="Member">Member</option>
+              <option value="Globalist">Globalist</option>
+              <option value="Explorer">Explorer</option>
+              <option value="Discoverist">Discoverist</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Membership Number</label>
+            <input type="text" id="enrollNumber" required placeholder="e.g. 882944102" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium">
+          </div>
+        </div>
+        <div>
+          <label class="block text-gray-500 font-bold mb-1">Email Address</label>
+          <input type="email" id="enrollEmail" required placeholder="e.g. johndoe@gmail.com" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium">
+        </div>
+        <div class="pt-2 flex justify-end space-x-3 font-semibold">
+          <button type="button" onclick="closeEnrollModal()" class="px-4 py-2 border border-gray-200 text-gray-500 rounded hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 bg-pms-deep hover:bg-pms-accentHover text-white rounded shadow-sm">
+            Enroll and Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal B: Edit Reservation Profile Details -->
+  <div id="editReservationModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden border border-gray-200 animate-scaleUp">
+      <!-- Modal Header -->
+      <div class="bg-slate-800 text-white px-5 py-4 flex justify-between items-center">
+        <h3 class="font-bold text-sm uppercase tracking-wide flex items-center space-x-2">
+          <i class="fa-regular fa-pen-to-square text-slate-300"></i>
+          <span>Edit Reservation Profile</span>
+        </h3>
+        <button onclick="closeEditReservationModal()" class="text-slate-300 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <!-- Modal Form -->
+      <form onsubmit="handleEditSubmit(event)" class="p-5 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Assigned Room</label>
+            <input type="text" id="editRoom" required placeholder="e.g. 212" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium">
+          </div>
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Rate Price (USD)</label>
+            <input type="text" id="editRate" required placeholder="e.g. 199.00" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Market Segment</label>
+            <input type="text" id="editMarket" required placeholder="e.g. Leisure" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium"></input>
+          </div>
+          <div>
+            <label class="block text-gray-500 font-bold mb-1">Distribution Source</label>
+            <input type="text" id="editSource" required placeholder="e.g. GDS" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium"></input>
+          </div>
+        </div>
+        <div>
+          <label class="block text-gray-500 font-bold mb-1">Room Preferences</label>
+          <textarea id="editPreferences" rows="2" placeholder="e.g. High Floor, Away from Elevator" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pms-deep focus:outline-none font-medium"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end space-x-3 font-semibold">
+          <button type="button" onclick="closeEditReservationModal()" class="px-4 py-2 border border-gray-200 text-gray-500 rounded hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded shadow-sm">
+            Save Modifications
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Banner Toast -->
+  <div id="toastNotification" class="hidden fixed bottom-6 left-6 bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-xl flex items-center space-x-3.5 z-50 transform translate-y-20 transition-all duration-300">
+    <div class="bg-emerald-500 p-1 rounded-full w-5 h-5 flex items-center justify-center">
+      <i class="fa-solid fa-check text-white text-[10px]"></i>
+    </div>
+    <div>
+      <p class="font-bold" id="toastTitle">System Status Updated</p>
+      <p class="text-slate-400 text-[11px]" id="toastMessage">Modification successfully saved in database.</p>
+    </div>
+  </div>
+
+  <!-- HELP & DOCUMENTATION DIALOG PANEL -->
+  <div id="helpModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden border border-gray-200">
+      <div class="bg-pms-deep text-white px-5 py-4 flex justify-between items-center">
+        <h3 class="font-bold text-sm uppercase tracking-wide flex items-center space-x-2">
+          <i class="fa-regular fa-circle-question text-teal-300"></i>
+          <span>Help & System Documentation</span>
+        </h3>
+        <button onclick="closeHelpPanel()" class="text-teal-200 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-gray-600 leading-relaxed">
+        <p>Welcome to the <strong>Property Management System Cloud Platform</strong> simulation dashboard.</p>
+        <p>This sandbox replica lets you configure room reservations, guest profile allocations, distribution indicators, and high-tier loyalty memberships.</p>
+        <div class="bg-gray-50 p-3 rounded border border-gray-200 text-gray-500">
+          <p class="font-bold text-gray-700 mb-1">Sandbox Key Features:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Expand or collapse detail cards using "Show Less".</li>
+            <li>Modify specific room fields using bottom edit controls.</li>
+            <li>Simulate guest verification workflows with "Enroll Guest".</li>
+          </ul>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="closeHelpPanel()" class="px-4 py-2 bg-pms-deep hover:bg-pms-accentHover text-white font-semibold rounded">
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTROL LOGIC SCRIPT ================= -->
+  <script>
+    // State management
+    const state = {
+      overviewCollapsed: false,
+      bottomSectionCollapsed: false,
+      activeSidebarTab: 'stay-details',
+      activeMiddleTab: 'stay',
+      salesforceSidecarOpen: true, // Opened by default to instantly show demo integrations
+      guestData: {
+        name: 'Lauren Bailey',
+        email: 'lbailey@example.com',
+        room: '212',
+        rate: '199.00 USD',
+        membershipNumber: '882944102',
+        membershipLevel: 'Voyager',
+        market: 'Leisure',
+        source: 'GDS',
+        preferences: 'High Floor, Away from Elevator',
+        balance: '1,124.35 USD'
+      }
+    };
+
+    // Toggle Salesforce Side-Car panel with layout shifting (shrinks and pushes entire main workspace including green header to the left)
+    function toggleSalesforceSidecar() {
+      const sidecar = document.getElementById('salesforceSidecar');
+      state.salesforceSidecarOpen = !state.salesforceSidecarOpen;
+
+      if (state.salesforceSidecarOpen) {
+        // Expand Sidecar with transition
+        sidecar.classList.remove('w-0', 'opacity-0', 'pointer-events-none');
+        sidecar.classList.add('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+      } else {
+        // Collapse Sidecar smoothly to w-0
+        sidecar.classList.add('w-0', 'opacity-0', 'pointer-events-none');
+        sidecar.classList.remove('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+      }
+    }
+
+    // Dynamic filtering for Recommended Upsell Offers tabs
+    function selectOfferTab(event, category) {
+      // Toggle tab styling
+      const tabs = document.querySelectorAll('.offer-tab');
+      tabs.forEach(tab => {
+        tab.className = 'offer-tab px-2.5 py-1.5 text-gray-500 font-semibold border-b-2 border-transparent hover:text-gray-800 transition-all';
+      });
+      event.target.className = 'offer-tab px-2.5 py-1.5 text-red-600 border-b-2 border-red-500 font-bold transition-all';
+
+      // Hide or show the mapped category of offer cards
+      const cards = document.querySelectorAll('.offer-card');
+      cards.forEach(card => {
+        const itemCategory = card.getAttribute('data-category');
+        if (category === 'wed' || itemCategory === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Dynamic offer adder simulation update & toast confirmation
+    function addOfferToReservation(itemName, price) {
+      // Parse current balance float from "1,124.35 USD"
+      const rawBalance = state.guestData.balance.replace(/,/g, '').replace(' USD', '');
+      const oldBalanceFloat = parseFloat(rawBalance) || 0;
+      
+      // Calculate updated total balance
+      const newBalanceFloat = oldBalanceFloat + price;
+      
+      // Render clean formatted currency string (e.g. 1,274.34)
+      const formattedBalance = newBalanceFloat.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + ' USD';
+      
+      // Update global state and DOM components simultaneously
+      state.guestData.balance = formattedBalance;
+      document.getElementById('overviewBalance').innerText = formattedBalance;
+      
+      // Fire interactive confirmation toast
+      showToast(
+        'Item Added to Reservation', 
+        `"${itemName}" was successfully added to ${state.guestData.name}'s room ledger. Balance is now ${formattedBalance}.`
+      );
+    }
+
+    // Interactive Salesforce NBA completes
+    function completeNbaAction(cardId, actionTitle) {
+      const card = document.getElementById(cardId);
+      card.style.opacity = '0.5';
+      card.style.pointerEvents = 'none';
+      
+      // Update Complete Button state inside card
+      const button = card.querySelector('button');
+      if (button) {
+        button.className = "w-full py-2 bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold rounded-full text-xs cursor-not-allowed";
+        button.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Completed`;
+      }
+      
+      // Trigger Salesforce custom Toast
+      showToast('Action Completed', `"${actionTitle}" next best action closed successfully in Salesforce.`);
+    }
+
+    // Toggle overview collapsible section
+    function toggleOverviewCollapse() {
+      const panel = document.getElementById('collapsibleOverviewPanel');
+      const angle = document.getElementById('collapseAngleIcon');
+      const text = document.getElementById('collapseText');
+      const grid = document.getElementById('overviewGrid');
+
+      state.overviewCollapsed = !state.overviewCollapsed;
+
+      if (state.overviewCollapsed) {
+        grid.classList.add('hidden');
+        angle.classList.replace('fa-chevron-up', 'fa-chevron-down');
+        text.innerText = 'Show More';
+        showToast('Section Hidden', 'Reservation Overview Details card collapsed.');
+      } else {
+        grid.classList.remove('hidden');
+        angle.classList.replace('fa-chevron-down', 'fa-chevron-up');
+        text.innerText = 'Show Less';
+      }
+    }
+
+    // Toggle bottom details section
+    function toggleBottomSection() {
+      const body = document.getElementById('bottomSectionBody');
+      const angle = document.getElementById('bottomPanelAngleIcon');
+
+      state.bottomSectionCollapsed = !state.bottomSectionCollapsed;
+
+      if (state.bottomSectionCollapsed) {
+        body.classList.add('hidden');
+        angle.classList.replace('fa-minus', 'fa-plus');
+      } else {
+        body.classList.remove('hidden');
+        angle.classList.replace('fa-plus', 'fa-minus');
+      }
+    }
+
+    // Dropdown Action Popovers
+    function toggleQuickMenu() {
+      const dropdown = document.getElementById('quickActionsDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Toggle mobile nav panel
+    function toggleMobileMenu() {
+      const panel = document.getElementById('mobileMenuPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    // Close Dropdown automatically if clicking outside
+    window.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('quickActionsDropdown');
+      const btn = document.getElementById('quickActionsBtn');
+      if (dropdown && btn && !btn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // Handle middle workspace tab switching
+    function selectMiddleTab(tabName) {
+      const tabs = document.querySelectorAll('.middle-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('font-bold', 'border-b-pms-deep', 'bg-white', 'text-pms-deep');
+        tab.classList.add('text-gray-600', 'border-b-transparent');
+      });
+
+      // Highlight target element
+      event.target.classList.add('font-bold', 'border-b-pms-deep', 'bg-white', 'text-pms-deep');
+      event.target.classList.remove('text-gray-600', 'border-b-transparent');
+
+      // Swap Workspace Information Mocking
+      const content = document.getElementById('middleTabContent');
+      if (tabName === 'stay') {
+        content.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+              <i class="fa-regular fa-bell text-gray-400 text-sm"></i>
+              <h4 class="font-bold text-gray-700 uppercase tracking-wider">Notifications</h4>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-md flex items-center space-x-2 font-medium">
+              <i class="fa-regular fa-circle-check text-emerald-600 text-base"></i>
+              <span>No Active Alerts</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
+              <a href="#" onclick="mockLinkClick('Attachments')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Attachments</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">View Files (0)</span>
+              </a>
+              <a href="#" onclick="mockLinkClick('Guest Messages')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Guest Messages</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">Inbox Transcripts</span>
+              </a>
+              <a href="#" onclick="mockLinkClick('Housekeeping')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Housekeeping</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">Set Status</span>
+              </a>
+              <a href="#" onclick="mockLinkClick('Notes')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Notes</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">Review Instructions</span>
+              </a>
+              <a href="#" onclick="mockLinkClick('Traces')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Traces</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">Set Task Alerts</span>
+              </a>
+              <a href="#" onclick="mockLinkClick('Wakeup Call')" class="flex flex-col p-2.5 bg-gray-50 hover:bg-pms-bgHighlight rounded border border-gray-150 transition-colors text-center group">
+                <span class="text-pms-deep font-bold hover:underline group-hover:text-pms-tealAccent">Wakeup Call</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">Configure Schedule</span>
+              </a>
+            </div>
+          </div>
+          <div class="space-y-4 border-l border-gray-100 pl-0 md:pl-8">
+            <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+              <i class="fa-regular fa-address-card text-gray-400 text-sm"></i>
+              <h4 class="font-bold text-gray-700 uppercase tracking-wider">Billing & Profile</h4>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2.5">
+                <h5 class="font-bold text-gray-400 text-[10px] uppercase tracking-wider">Billing</h5>
+                <div class="space-y-1">
+                  <a href="#" onclick="mockLinkClick('Deposit / Cancellation')" class="block text-pms-deep font-bold hover:underline">Deposit / Cancellation (0)</a>
+                  <a href="#" onclick="mockLinkClick('Payment Instructions')" class="block text-pms-deep font-bold hover:underline">Payment Instructions</a>
+                </div>
+              </div>
+              <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2.5">
+                <h5 class="font-bold text-gray-400 text-[10px] uppercase tracking-wider">Profile</h5>
+                <div class="space-y-1">
+                  <a href="#" onclick="mockLinkClick('Communication Preferences')" class="block text-pms-deep font-bold hover:underline">Communication (1)</a>
+                  <a href="#" onclick="mockLinkClick('Future & Past Stays History')" class="block text-pms-deep font-bold hover:underline">Future & Past Stays (4)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="col-span-2 py-8 text-center space-y-2">
+            <div class="bg-gray-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto text-gray-400">
+              <i class="fa-solid fa-folder-open text-lg"></i>
+            </div>
+            <p class="font-bold text-gray-700 text-sm capitalize">${tabName.replace('-', ' ')} Context Layer</p>
+            <p class="text-gray-400 text-[11px] max-w-xs mx-auto">This dynamic view layer mimics real-time transaction query endpoints for guest "${state.guestData.name}".</p>
+          </div>
+        `;
+      }
+    }
+
+    // Sidebar navigation highlight switching
+    function selectSidebarTab(tabKey) {
+      const tabs = document.querySelectorAll('.sidebar-tab');
+      tabs.forEach(tab => {
+        tab.className = 'sidebar-tab w-full text-left px-4 py-3 rounded text-xs font-semibold flex items-center justify-between text-gray-600 hover:bg-gray-50 transition-colors';
+        const icon = tab.querySelector('i');
+        if (icon) icon.className = 'fa-solid fa-angle-right opacity-40 text-[10px]';
+      });
+
+      // Mark clicked active
+      event.currentTarget.className = 'sidebar-tab active-sidebar w-full text-left px-4 py-3 rounded text-xs font-bold flex items-center justify-between bg-pms-bgHighlight text-pms-deep border-l-[3px] border-pms-deep transition-colors';
+      const arrow = event.currentTarget.querySelector('i');
+      if (arrow) arrow.className = 'fa-solid fa-angle-right text-[10px]';
+
+      state.activeSidebarTab = tabKey;
+      document.getElementById('pageTitle').innerText = event.currentTarget.querySelector('span').innerText;
+      showToast('Sidebar Navigation', `Switched workspace display to ${event.currentTarget.querySelector('span').innerText}.`);
+    }
+
+    // Modal Display Controls: ENROLL GUEST
+    function openEnrollModal() {
+      document.getElementById('enrollGuestModal').classList.remove('hidden');
+    }
+    function closeEnrollModal() {
+      document.getElementById('enrollGuestModal').classList.add('hidden');
+    }
+    function handleEnrollSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('enrollName').value;
+      const tier = document.getElementById('enrollTier').value;
+      const num = document.getElementById('enrollNumber').value;
+      const email = document.getElementById('enrollEmail').value;
+
+      // Update Simulated State variables
+      state.guestData.name = name;
+      state.guestData.membershipLevel = tier;
+      state.guestData.membershipNumber = num;
+      state.guestData.email = email;
+
+      // Update elements on dashboard screen
+      document.getElementById('overviewGuestName').innerHTML = name;
+      document.getElementById('ovMembershipNumber').innerText = num;
+      document.getElementById('detailProfileName').innerText = name;
+      document.getElementById('pmsMembershipText').innerText = tier;
+
+      // Update Salesforce Sidebar Synchronously
+      document.getElementById('sfHeaderName').innerText = name;
+      document.getElementById('sfEmailText').innerText = email;
+      document.getElementById('sfStatusText').innerText = tier;
+      
+      const badge = document.querySelector('.bg-pms-tealAccent');
+      if (badge) {
+        badge.innerHTML = `
+          <div class="absolute right-0 bottom-0 opacity-10">
+            <i class="fa-solid fa-award text-9xl translate-x-10 translate-y-10"></i>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-xs uppercase tracking-widest font-bold text-teal-100">Membership Level</h3>
+              <p class="text-lg font-black tracking-tight mt-0.5">${tier}</p>
+            </div>
+            <button class="text-white/80 hover:text-white transition-colors">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+          </div>
+          <div class="mt-4 pt-4 border-t border-white/20">
+            <span class="block text-[9px] text-teal-100 uppercase font-medium">Membership Number</span>
+            <span class="font-bold text-sm tracking-wider" id="ovMembershipNumber">${num}</span>
+          </div>
+        `;
+      }
+
+      closeEnrollModal();
+      showToast('Loyalty Verified', `${name} successfully enrolled in ${tier} tier. Salesforce Contact was automatically synchronized.`);
+    }
+
+    // Modal Display Controls: EDIT RESERVATION
+    function openEditReservationModal() {
+      // Prepopulate form fields from internal state
+      document.getElementById('editRoom').value = state.guestData.room;
+      document.getElementById('editRate').value = state.guestData.rate.replace(' USD', '');
+      document.getElementById('editMarket').value = state.guestData.market;
+      document.getElementById('editSource').value = state.guestData.source;
+      document.getElementById('editPreferences').value = state.guestData.preferences;
+
+      document.getElementById('editReservationModal').classList.remove('hidden');
+    }
+    
+    function closeEditReservationModal() {
+      document.getElementById('editReservationModal').classList.add('hidden');
+    }
+
+    function handleEditSubmit(e) {
+      e.preventDefault();
+      const room = document.getElementById('editRoom').value;
+      const rate = document.getElementById('editRate').value;
+      const market = document.getElementById('editMarket').value;
+      const source = document.getElementById('editSource').value;
+      const prefs = document.getElementById('editPreferences').value;
+
+      // Update State variables
+      state.guestData.room = room;
+      state.guestData.rate = `${rate} USD`;
+      state.guestData.market = market;
+      state.guestData.source = source;
+      state.guestData.preferences = prefs;
+
+      // Update DOM components
+      document.getElementById('ovRoomNumber').innerText = room;
+      document.getElementById('ovRatePrice').innerText = `${rate} USD`;
+      document.getElementById('detailMarket').innerText = `Market: ${market}`;
+      document.getElementById('detailSource').innerText = `Source: ${source}`;
+      document.getElementById('detailPreferences').innerText = prefs;
+
+      closeEditReservationModal();
+      showToast('System Updated', `Reservation parameters updated. Assigned Room: ${room}.`);
+    }
+
+    // Simulation triggers
+    function triggerDemoAction(actionName) {
+      showToast('Database Event Triggered', `Action [${actionName}] requested. Remote server mock transaction complete.`);
+      const menu = document.getElementById('quickActionsDropdown');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    // Mock link interaction feedback
+    function mockLinkClick(labelName) {
+      showToast('Data Request Fetch', `Initializing communication stream query for "${labelName}" properties...`);
+    }
+
+    function configureMyPanels() {
+      showToast('Interface Configuration', 'Layout arrangement presets opened. Modify standard view grids to your preference.');
+    }
+
+    // Setup function to render proper Sidecar visibility on DOM initialization
+    window.onload = function() {
+      const sidecar = document.getElementById('salesforceSidecar');
+      if (state.salesforceSidecarOpen) {
+        sidecar.classList.remove('w-0', 'opacity-0', 'pointer-events-none');
+        sidecar.classList.add('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+      } else {
+        sidecar.classList.add('w-0', 'opacity-0', 'pointer-events-none');
+        sidecar.classList.remove('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+      }
+    };
+
+    function openHelpPanel() {
+      document.getElementById('helpModal').classList.remove('hidden');
+    }
+
+    // Modal Display Controls
+    function closeHelpPanel() {
+      document.getElementById('helpModal').classList.add('hidden');
+    }
+
+    // Page refresh handler
+    function refreshPageSimulation() {
+      showToast('Reloading Feed', 'Refreshing database connections and layout caches...');
+    }
+
+    // Custom non-intrusive notification toast
+    function showToast(title, message) {
+      const toast = document.getElementById('toastNotification');
+      const titleEl = document.getElementById('toastTitle');
+      const msgEl = document.getElementById('toastMessage');
+
+      titleEl.innerText = title;
+      msgEl.innerText = message;
+
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-20');
+        toast.classList.add('translate-y-0');
+      }, 50);
+
+      // Auto-hide after 4 seconds
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0');
+        toast.classList.add('translate-y-20');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
