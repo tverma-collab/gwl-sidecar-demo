@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Property Management System - Manage Reservation</title>
+  <title>OPERA Cloud - Manage Reservation</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -12,13 +12,13 @@
         extend: {
           colors: {
             pms: {
-              deep: '#0a4d44',
-              tealAccent: '#139fa8',
-              accentHover: '#07322c',
-              globalistBlue: '#0066cc',
-              bgLight: '#f4f7f6',
-              bgHighlight: '#e7f3f2',
-              borderLight: '#dbe5e3',
+              deep: '#1a3a5c',
+              tealAccent: '#1a6fb5',
+              accentHover: '#122c48',
+              globalistBlue: '#0b6aa2',
+              bgLight: '#eef1f4',
+              bgHighlight: '#e7eef6',
+              borderLight: '#d5dee8',
               darkText: '#1e293b'
             },
             sf: {
@@ -57,6 +57,13 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    @keyframes offerPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    .offer-highlight {
+      animation: offerPulse 0.9s ease-out 2;
+    }
   </style>
 </head>
 <body class="bg-pms-bgLight text-pms-darkText h-screen w-screen flex overflow-hidden antialiased">
@@ -74,38 +81,34 @@
         <div class="flex items-center space-x-6">
           <!-- Customized Enterprise Logo -->
           <div class="flex items-center space-x-2">
-            <div class="bg-white/15 p-1.5 rounded">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
-              </svg>
-            </div>
-            <div class="flex flex-col">
-              <span class="font-bold tracking-wider text-xs sm:text-sm uppercase leading-none">Property Management System</span>
-              <span class="text-[9px] text-teal-200 uppercase tracking-widest mt-0.5">Cloud Platform</span>
+            <div class="w-7 h-7 rounded-full border-2 border-white/80 flex items-center justify-center font-black text-[11px]">O</div>
+            <div class="flex items-baseline space-x-1 leading-none">
+              <span class="font-semibold tracking-wide text-sm">OPERA</span>
+              <span class="text-[11px] text-blue-200 font-medium">Cloud</span>
             </div>
           </div>
 
           <!-- Main Navigation Menu -->
-          <nav class="hidden xl:flex items-center space-x-1 text-xs font-medium text-teal-50">
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+          <nav class="hidden xl:flex items-center space-x-0.5 text-xs font-medium text-slate-100">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Client Relations</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Bookings</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded bg-white/15 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded bg-white/15 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Front Desk</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Inventory</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Financials</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Miscellaneous</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
-            <button class="px-3 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1">
+            <button class="px-2 py-1.5 rounded hover:bg-white/10 transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0">
               <span>Reports</span> <i class="fa-solid fa-chevron-down text-[8px] opacity-70"></i>
             </button>
           </nav>
@@ -113,27 +116,26 @@
 
         <!-- Header Actions / Date / Profile Info -->
         <div class="flex items-center space-x-3 text-xs font-medium">
-          <div class="hidden md:flex items-center space-x-1 text-teal-100 bg-pms-accentHover/50 py-1 px-2.5 rounded border border-white/10">
+          <div class="hidden lg:flex items-center space-x-1 text-blue-100 bg-white/10 py-1 px-2.5 rounded border border-white/10 whitespace-nowrap shrink-0">
             <i class="fa-regular fa-calendar mr-1"></i>
-            <span>Friday, August 14, 2026</span>
+            <span>Monday Dec 14, 2026</span>
           </div>
           
           <!-- Profile Action Dropdown & Integrated Salesforce Browser App Button -->
           <div class="flex items-center space-x-2 border-l border-white/20 pl-3">
-            <div class="w-7 h-7 rounded-full bg-teal-600 border border-teal-300 flex items-center justify-center font-bold text-white text-[11px] shrink-0">
-              JM
+            <div class="w-7 h-7 rounded-full bg-blue-700 border border-blue-300 flex items-center justify-center font-bold text-white text-[11px] shrink-0">
+              JH
             </div>
             <div class="flex flex-col text-left">
               <div class="flex items-center space-x-1.5">
-                <!-- Property Name Label -->
-                <span class="text-[11px] leading-tight hidden sm:inline-block font-semibold">Great Wolf Lodge Grapevine</span>
-                <span class="text-[11px] leading-tight sm:hidden font-semibold">GWL Grapevine</span>
+                <span class="text-[11px] leading-tight hidden sm:inline-block font-semibold whitespace-nowrap">GRAFIX · Great Wolf Lodge Grapevine</span>
+                <span class="text-[11px] leading-tight sm:hidden font-semibold">GRAFIX</span>
               </div>
-              <span class="text-[9px] text-teal-300">PWC_TMW</span>
+              <span class="text-[9px] text-blue-200">janethe@greatwolf.com</span>
             </div>
             
             <!-- Standard dropdown caret arrow -->
-            <button class="text-teal-200 hover:text-white ml-1 mr-1">
+            <button class="text-blue-200 hover:text-white ml-1 mr-1">
               <i class="fa-solid fa-caret-down text-xs"></i>
             </button>
 
@@ -149,14 +151,14 @@
 
       <!-- Mobile Menu Button (Visible on smaller viewports) -->
       <div class="xl:hidden bg-pms-deep/95 border-t border-white/10 text-white py-2 px-4 flex items-center justify-between text-xs shrink-0">
-        <span class="font-semibold text-teal-100">Property Nav Menu</span>
+        <span class="font-semibold text-blue-100">Property Nav Menu</span>
         <button onclick="toggleMobileMenu()" class="text-white bg-white/10 px-2.5 py-1 rounded">
           <i class="fa-solid fa-bars mr-1"></i> Browse Sections
         </button>
       </div>
 
       <!-- Mobile Menu Links Panel (Hidden initially) -->
-      <div id="mobileMenuPanel" class="hidden xl:hidden bg-pms-deep text-white border-b border-teal-800 p-4 space-y-2 shrink-0">
+      <div id="mobileMenuPanel" class="hidden xl:hidden bg-pms-deep text-white border-b border-blue-900 p-4 space-y-2 shrink-0">
         <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Client Relations</a>
         <a href="#" class="block px-3 py-2 rounded hover:bg-white/10 text-xs">Bookings</a>
         <a href="#" class="block px-3 py-2 rounded bg-white/10 text-xs">Front Desk</a>
@@ -170,9 +172,9 @@
       <div class="bg-white border-b border-gray-200 px-4 py-2 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs space-y-2 sm:space-y-0 shrink-0">
         <!-- Breadcrumb -->
         <div class="flex items-center space-x-1.5 text-gray-500 font-medium">
-          <span class="hover:text-pms-deep cursor-pointer">Home</span>
+          <span class="hover:text-pms-deep cursor-pointer">Front Desk</span>
           <span>/</span>
-          <span class="hover:text-pms-deep cursor-pointer">In House</span>
+          <span class="hover:text-pms-deep cursor-pointer">Arrivals</span>
           <span>/</span>
           <span class="text-gray-800 font-semibold">Manage Reservation</span>
         </div>
@@ -304,7 +306,7 @@
                 </div>
                 <div class="text-left bg-gray-100 px-3 py-1.5 rounded border border-gray-200">
                   <span class="block text-[9px] text-gray-400 uppercase tracking-wider leading-none mb-0.5">Balance</span>
-                  <span class="text-red-600 font-bold text-sm" id="overviewBalance">1,124.35 USD</span>
+                  <span class="text-gray-700 font-bold text-sm" id="overviewBalance">1,124.35 USD</span>
                 </div>
 
                 <!-- "I Want To..." Dropdown Block -->
@@ -347,11 +349,11 @@
                   <div class="flex items-start space-x-3">
                     <div class="flex flex-col items-center justify-center bg-gray-50 border border-gray-200 rounded p-1.5 w-12 text-center shrink-0">
                       <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">ARR</span>
-                      <span class="text-sm font-bold text-gray-800">08-14</span>
+                      <span class="text-sm font-bold text-gray-800">12-14</span>
                     </div>
                     <div class="text-xs">
                       <span class="block text-gray-400 text-[10px] uppercase font-semibold">Arrival</span>
-                      <span id="ovArrivalDate" class="font-bold text-gray-700 text-sm">08-14-2026</span>
+                      <span id="ovArrivalDate" class="font-bold text-gray-700 text-sm">12-14-2026</span>
                       <span class="block text-[10px] text-gray-400 mt-0.5">Stay Type: Standard</span>
                     </div>
                   </div>
@@ -360,11 +362,11 @@
                   <div class="flex items-start space-x-3">
                     <div class="flex flex-col items-center justify-center bg-gray-50 border border-gray-200 rounded p-1.5 w-12 text-center shrink-0">
                       <span class="text-[9px] uppercase tracking-wider font-semibold text-gray-400">DEP</span>
-                      <span class="text-sm font-bold text-gray-800">08-18</span>
+                      <span class="text-sm font-bold text-gray-800">12-18</span>
                     </div>
                     <div class="text-xs">
                       <span class="block text-gray-400 text-[10px] uppercase font-semibold">Departure</span>
-                      <span id="ovDepartureDate" class="font-bold text-gray-700 text-sm">08-18-2026</span>
+                      <span id="ovDepartureDate" class="font-bold text-gray-700 text-sm">12-18-2026</span>
                       <span class="block text-[10px] text-gray-400 mt-0.5">Nights Count: 4 Nights</span>
                     </div>
                   </div>
@@ -380,10 +382,10 @@
                   <div>
                     <span class="block text-[10px] text-gray-400 uppercase font-semibold">Room</span>
                     <div class="flex items-center space-x-1.5 mt-0.5">
-                      <span class="bg-red-600 text-white font-bold text-xs px-2.5 py-1 rounded inline-flex items-center justify-center shadow-sm">
+                      <span class="bg-gray-100 text-gray-700 border border-gray-200 font-bold text-xs px-2.5 py-1 rounded inline-flex items-center justify-center">
                         <i class="fa-solid fa-door-closed mr-1"></i> <span id="ovRoomNumber">212</span>
                       </span>
-                      <span class="text-[10px] text-red-500 font-semibold bg-red-50 px-1.5 py-0.5 rounded">Dirty / Occupied</span>
+                      <span class="text-[10px] text-gray-600 font-semibold bg-gray-100 px-1.5 py-0.5 rounded">Dirty / Occupied</span>
                     </div>
                   </div>
 
@@ -411,26 +413,19 @@
                   </div>
                 </div>
 
-                <!-- Card: Membership Status -->
-                <div class="bg-pms-tealAccent text-white rounded-lg p-4 relative overflow-hidden shadow-sm flex flex-col justify-between">
-                  <!-- Grid Backdrop Graphic -->
-                  <div class="absolute right-0 bottom-0 opacity-10">
-                    <i class="fa-solid fa-award text-9xl translate-x-10 translate-y-10"></i>
+                <!-- Membership, shown as plain Opera fields -->
+                <div class="text-xs space-y-3.5">
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Voyagers Member Info</span>
+                    <span class="font-bold text-gray-700 text-sm" id="pmsMembershipText">Voyager</span>
                   </div>
-
-                  <div class="flex justify-between items-start">
-                    <div>
-                      <h3 class="text-xs uppercase tracking-widest font-bold text-teal-100">Membership Level</h3>
-                      <p class="text-lg font-black tracking-tight mt-0.5" id="pmsMembershipText">Voyager</p>
-                    </div>
-                    <button class="text-white/80 hover:text-white transition-colors">
-                      <i class="fa-solid fa-gear"></i>
-                    </button>
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Membership Number</span>
+                    <span class="font-bold text-gray-700 text-sm tracking-wide" id="ovMembershipNumber">882944102</span>
                   </div>
-
-                  <div class="mt-4 pt-4 border-t border-white/20">
-                    <span class="block text-[9px] text-teal-100 uppercase font-medium">Membership Number</span>
-                    <span class="font-bold text-sm tracking-wider" id="ovMembershipNumber">882944102</span>
+                  <div>
+                    <span class="block text-[10px] text-gray-400 uppercase font-semibold">Web Payment Type</span>
+                    <span class="font-bold text-gray-700 text-sm">Visa</span>
                   </div>
                 </div>
 
@@ -666,88 +661,67 @@
     </div>
 
     <!-- ================= SALESFORCE SIDE-CAR PANEL ================= -->
-    <!-- Full-height sidebar alongside the PMS panel, shifting the left application side when open -->
-    <aside id="salesforceSidecar" class="h-full w-full lg:w-[350px] bg-sf-grayBg shrink-0 flex flex-col overflow-y-auto select-none transition-all duration-300 ease-in-out shadow-2xl relative border-l border-gray-200">
-      
-      <!-- Close Salesforce Sidecar Toggle Button -->
-      <button onclick="toggleSalesforceSidecar()" class="absolute top-3 right-3 text-white/80 hover:text-white bg-black/20 hover:bg-black/30 rounded-full p-1.5 z-20 transition-all text-xs flex items-center justify-center w-6 h-6" title="Close Salesforce Sidecar">
-        <i class="fa-solid fa-xmark"></i>
+    <!-- Live-style offers panel: room upgrades (deployed still) and packages (recording) -->
+    <aside id="salesforceSidecar" class="h-full w-full lg:w-[420px] bg-white shrink-0 flex flex-col overflow-hidden select-none transition-all duration-300 ease-in-out shadow-2xl relative border-l border-gray-200">
+
+      <button onclick="toggleSalesforceSidecar()" class="absolute top-3 right-3 z-20 text-white/80 hover:text-white bg-black/20 hover:bg-black/30 rounded-full w-6 h-6 flex items-center justify-center" title="Close Salesforce Sidecar">
+        <i class="fa-solid fa-xmark text-xs"></i>
       </button>
 
-      <!-- Sidecar Content Body -->
-      <div class="p-4 space-y-4">
-        
-        <!-- CARD 1: CRM Lauren Bailey Overview -->
-        <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200">
-          
-          <!-- Banner Header -->
-          <div class="bg-sf-navy text-white px-4 py-3.5 flex justify-between items-center">
-            <h2 id="sfHeaderName" class="text-base font-bold tracking-tight text-white leading-tight">Lauren Bailey</h2>
-            <!-- Minor UI Salesforce cloud dot decoration -->
-            <span class="w-2.5 h-2.5 bg-sky-400 rounded-full" title="Active Contact Session"></span>
-          </div>
+      <div class="flex-1 overflow-y-auto bg-[#f7f8fa] p-3 space-y-4">
 
-          <!-- Contact Details -->
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200">
+          <div class="bg-sf-navy text-white px-4 py-3.5 pr-10">
+            <h2 id="sfHeaderName" class="text-base font-bold tracking-tight leading-tight">Lauren Bailey</h2>
+          </div>
           <div class="p-4 space-y-3 text-xs">
-            <!-- Row: Email -->
             <div class="flex items-start space-x-3">
-              <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
-                <i class="fa-regular fa-envelope text-sm"></i>
-              </div>
+              <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-regular fa-envelope text-sm"></i></div>
               <div>
                 <span class="block text-[10px] text-gray-400 font-medium">Email</span>
                 <span id="sfEmailText" class="font-bold text-gray-800 break-all leading-tight">lbailey@example.com</span>
               </div>
             </div>
-
-            <!-- Row: Location & Trip Purpose -->
+            <div class="flex items-start space-x-3">
+              <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-solid fa-phone text-sm"></i></div>
+              <div>
+                <span class="block text-[10px] text-gray-400 font-medium">Phone</span>
+                <span id="sfPhoneText" class="font-bold text-gray-800 leading-tight">(225) 978-2398</span>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-4 pt-1">
               <div class="flex items-start space-x-3">
-                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
-                  <i class="fa-solid fa-location-dot text-sm"></i>
-                </div>
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-solid fa-location-dot text-sm"></i></div>
                 <div>
                   <span class="block text-[10px] text-gray-400 font-medium">Location</span>
                   <span class="font-bold text-gray-800 leading-tight">Grapevine, TX</span>
                 </div>
               </div>
-
               <div class="flex items-start space-x-3">
-                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
-                  <i class="fa-solid fa-umbrella text-sm"></i>
-                </div>
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-solid fa-umbrella text-sm"></i></div>
                 <div>
                   <span class="block text-[10px] text-gray-400 font-medium">Trip Purpose</span>
                   <span class="font-bold text-gray-800 leading-tight">Birthday</span>
                 </div>
               </div>
             </div>
-
-            <!-- Row: Status & Points -->
             <div class="grid grid-cols-2 gap-4 pt-1">
               <div class="flex items-start space-x-3">
-                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
-                  <i class="fa-regular fa-star text-sm"></i>
-                </div>
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-regular fa-star text-sm"></i></div>
                 <div>
                   <span class="block text-[10px] text-gray-400 font-medium">Voyager Status</span>
                   <span id="sfStatusText" class="font-bold text-gray-800 leading-tight">Member</span>
                 </div>
               </div>
-
               <div class="flex items-start space-x-3">
-                <div class="text-gray-400 mt-0.5 w-4 flex justify-center">
-                  <i class="fa-regular fa-heart text-sm"></i>
-                </div>
+                <div class="text-gray-400 mt-0.5 w-4 flex justify-center"><i class="fa-regular fa-heart text-sm"></i></div>
                 <div>
                   <span class="block text-[10px] text-gray-400 font-medium">Voyager Points</span>
                   <span class="font-bold text-gray-800 leading-tight">25</span>
                 </div>
               </div>
             </div>
-
-            <!-- Highlights Box: Golden Yellow Box -->
-            <div class="bg-sf-yellowBg border border-sf-yellowBorder rounded-lg p-3 mt-4 flex items-start space-x-2.5">
+            <div class="bg-sf-yellowBg border border-sf-yellowBorder rounded-lg p-3 flex items-start space-x-2.5">
               <div class="text-emerald-600 mt-0.5 shrink-0">
                 <div class="w-4 h-4 rounded-full border border-emerald-500 bg-emerald-50 flex items-center justify-center">
                   <i class="fa-solid fa-check text-[9px]"></i>
@@ -756,221 +730,306 @@
               <div class="space-y-1">
                 <span class="block font-bold text-gray-800 text-xs">No Open Cases</span>
                 <span class="block text-[9px] font-bold text-sf-yellowText tracking-wider uppercase">Most Recent Case</span>
-                <!-- Updated underline style for link and modified status with target closed date -->
                 <span class="block text-[11px] text-gray-500 font-semibold leading-tight">
-                  <span class="underline text-sky-600 hover:text-sky-800 cursor-pointer">Billing Dispute</span> 
-                  <span class="text-gray-300 mx-1">•</span> 
-                  <span class="text-gray-600">Closed June 8, 2026</span>
+                  <span class="underline text-sky-600">Billing Dispute</span>
+                  <span class="text-gray-300 mx-1">•</span>
+                  <span class="text-gray-600">Closed December 8, 2026</span>
                 </span>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- SECTION 2: Next Best Actions Banner -->
         <div class="space-y-3">
           <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider pl-1">Next Best Action</h3>
 
-          <!-- ACTION CARD 1: Birthday Celebration -->
-          <div id="nbaCard1" class="bg-white rounded-lg border border-gray-200 p-4 space-y-4 shadow-sm transition-all duration-300">
-            <!-- Embedded Circle Emblems Vector -->
-            <div class="flex justify-center">
-              <div class="w-16 h-16 rounded-full border-[3px] border-slate-700/10 flex items-center justify-center p-1 bg-white">
-                <div class="w-full h-full rounded-full border-[3px] border-slate-800/95 bg-white flex items-center justify-center shadow-inner relative">
-                  <!-- Birthday Cake Cupcake SVG Logo Vector -->
-                  <svg class="w-8 h-8 text-slate-800" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12,2A1,1,0,0,0,11,3V5H13V3A1,1,0,0,0,12,2M12,6c-2.76,0-5,1-5,3v1H17V9C17,7,14.76,6,12,6M6,11l1.5,8.5A2,2,0,0,0,9.5,21h5a2,2,0,0,0,2-1.5L18,11H6Z"/>
-                  </svg>
-                  <!-- Sparkles/confetti decorative marks -->
-                  <span class="absolute top-1 left-2 w-1 h-1 bg-sky-400 rounded-full animate-ping"></span>
-                  <span class="absolute bottom-1.5 right-2 w-1.5 h-1.5 bg-amber-400 rounded-full animate-bounce"></span>
-                </div>
+          <div id="nbaCard1" class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            <img src="birthday-party.jpg" alt="Kids celebrating a birthday at Great Wolf Lodge" class="w-full h-40 object-cover object-[center_32%]">
+            <div class="p-4 space-y-4">
+            <div class="text-center space-y-1.5 text-xs">
+              <h4 class="font-bold text-slate-800 text-[13px] leading-snug">Recommend the Birthday Bash package</h4>
+            </div>
+            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-left">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-slate-800 text-[12px]">Birthday Bash</span>
+                <span class="text-[10px] font-bold text-emerald-700 whitespace-nowrap">Save up to 23%</span>
               </div>
+              <p class="text-gray-600 text-[11px] leading-relaxed mt-1">Send Lauren the details so she can review them before saying yes: door décor, balloons, pizza for 4, a 7" vanilla cake, and a $40 Paw Points card.</p>
             </div>
-
-            <!-- Copy Text Block -->
-            <div class="text-center space-y-1.5 text-xs">
-              <h4 class="font-bold text-slate-800 text-[13px] leading-snug">Guest Birthday Celebration</h4>
-              <p class="text-gray-500 text-[11px] leading-relaxed">Wish the guest a happy birthday and thank them for celebrating a birthday at a Great Wolf Lodge location.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="sendBirthdayRecommendation('tablet')" class="py-2 px-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-[10px] leading-tight text-center transition-colors shadow-sm">Send info to tablet</button>
+              <button type="button" onclick="sendBirthdayRecommendation('phone')" class="py-2 px-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-[10px] leading-tight text-center transition-colors shadow-sm">Send info to Guest Phone</button>
             </div>
-
-            <!-- Complete Pill Button -->
-            <div class="pt-1">
-              <button onclick="completeNbaAction('nbaCard1', 'Guest Birthday Celebration')" class="w-full py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-xs transition-colors shadow-sm text-center tracking-wide block">
-                Complete
-              </button>
+            <p id="birthdaySendNote" class="hidden text-center text-[11px] font-semibold text-emerald-700"></p>
             </div>
           </div>
-
-          <!-- ACTION CARD 2: Voyager Club Promotion -->
-          <div id="nbaCard2" class="bg-white rounded-lg border border-gray-200 p-4 space-y-4 shadow-sm transition-all duration-300">
-            <!-- Custom Graphic Recreation of VOYAGERS CLUB -->
-            <div class="flex flex-col items-center justify-center py-2 select-none">
-              <!-- Stylized Green Slab-serif Custom Text logo -->
-              <span class="text-emerald-600 font-black tracking-tighter text-2xl italic leading-none" style="font-family: 'Impact', 'Arial Black', sans-serif;">VOYAGERS</span>
-              <span class="text-[9px] font-bold tracking-[0.45em] text-slate-800 leading-none mt-1 uppercase pl-1">Club</span>
-            </div>
-
-            <!-- Copy Text Block -->
-            <div class="text-center space-y-1.5 text-xs">
-              <h4 class="font-bold text-slate-800 text-[13px] leading-snug">Voyagers Club Member</h4>
-              <p class="text-gray-500 text-[11px] leading-relaxed">Thank the guest for their loyalty. Let them know they are earning points for every stay.</p>
-            </div>
-
-            <!-- Complete Pill Button -->
-            <div class="pt-1">
-              <button onclick="completeNbaAction('nbaCard2', 'Voyagers Club Promotion')" class="w-full py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-full text-xs transition-colors shadow-sm text-center tracking-wide block">
-                Complete
-              </button>
-            </div>
-          </div>
-
         </div>
 
-        <!-- ================= RECOMMENDED UPSELL OFFERS SECTION ================= -->
-        <!-- Live-linked offers that update the guest's folio balance dynamically upon validation click -->
         <div class="space-y-3">
-          <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider pl-1">Recommended Upsell Offers</h3>
-          
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 space-y-3.5">
-            
-            <!-- Styled Offers Header -->
-            <div class="flex items-center justify-between pb-2 border-b border-gray-150">
-              <div class="flex items-center space-x-2">
-                <div class="bg-teal-600 text-white rounded-full w-7 h-7 flex items-center justify-center shadow-sm">
-                  <i class="fa-solid fa-clipboard-list text-xs"></i>
-                </div>
-                <h4 class="text-sm font-bold text-slate-800">Offers</h4>
-              </div>
-            </div>
-
-            <!-- Compact Date & Filter selectors -->
-            <div class="flex items-center space-x-1.5 text-[10px] text-gray-600 font-semibold select-none">
-              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
-                <span>Jun 1, 2026</span>
-                <i class="fa-regular fa-calendar ml-1 text-gray-400"></i>
-              </div>
-              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
-                <span>Jun 8, 2026</span>
-                <i class="fa-regular fa-calendar ml-1 text-gray-400"></i>
-              </div>
-              <div class="border border-gray-200 rounded px-2 py-1 bg-white flex items-center hover:bg-gray-50 cursor-pointer">
-                <span>All</span>
-                <i class="fa-solid fa-sort-down ml-1 text-gray-400 -translate-y-0.5"></i>
-              </div>
-            </div>
-
-            <!-- Custom Navigation Tabs with red highlight line -->
-            <div class="flex border-b border-gray-200 text-[11px] font-semibold text-gray-500 select-none">
-              <button onclick="selectOfferTab(event, 'mon')" class="offer-tab px-2.5 py-1.5 text-red-600 border-b-2 border-red-500 font-bold transition-all">Monday, 6/1</button>
-              <button onclick="selectOfferTab(event, 'tue')" class="offer-tab px-2.5 py-1.5 border-b-2 border-transparent hover:text-gray-800 transition-all">Tuesday, 6/2</button>
-              <button onclick="selectOfferTab(event, 'wed')" class="offer-tab px-2.5 py-1.5 border-b-2 border-transparent hover:text-gray-800 transition-all">Wednesday, 6/3</button>
-              <button class="px-2 py-1.5 hover:text-gray-800 flex items-center">
-                <span>More</span>
-                <i class="fa-solid fa-chevron-down ml-1 text-[8px]"></i>
-              </button>
-            </div>
-
-            <!-- Offer Cards Container -->
-            <div class="space-y-3.5 max-h-[380px] overflow-y-auto pr-0.5">
-              
-              <!-- Offer Card 1 (Monday, 6/1) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Adventure Pass (Recommended) | $149.99</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes unlimited access to Howlers Peak Ropes Course during your stay, unlimited access to Climbing Wall during your stay, unlimited games of bowling at Ten Paw Alley, and unlimited rounds of Howl in One Mini Golf</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Adventure Pass', 149.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 2 (Monday, 6/1) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Birthday Bash (Recommended) | $89.99</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes birthday door decoration and card in suite, two themed birthday balloons and three paw print balloons, one $30 Hungry as a Wolf dining credit, birthday cake (1/4 sheet), "Best Birthday Ever" themed plates, cups and napkins for 4, and one $40 Paw Points game card</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Birthday Bash', 89.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 3 (Monday, 6/1) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Paw Pass | $69.99</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one MagiQuest game, choice of Vellara Wand, standard Wand Mod, or Magi belt, one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one Paw Points game card for Northern Lights Arcade ($5), one leather treaty wristband</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Paw Pass', 69.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 4 (Monday, 6/1) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all" data-category="mon">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Premium Late Checkout | $99.00</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">2pm checkout on departure date</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Premium Late Checkout', 99.00)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 5 (Tuesday, 6/2) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Pup Pass | $110.00</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one Build a Bear animal (outfit not included), one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one Paw Points game card for Northern Lights Arcade ($5)</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Pup Pass', 110.00)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 6 (Tuesday, 6/2) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Wolf Pass | $79.99</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Includes one MagiQuest game, choice of Vellara Wand, standard Wand Mod, or Magi belt, one Paw Points game card for Northern Lights Arcade ($5), one small Great Wolf Lodge Candy Shop candy cup, one Kid's Ice Cream, one game of bowling at Ten Paw Alley, single climb admission to Howler's Peak Ropes Course, double climb admission to Rustic Ridge Climbing Wall, one game at Howl-in-One-Mini Golf, one Oliver's Mining Co. Experience, one Pair of Great Wolf Swim Goggles</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Wolf Pass', 79.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-              <!-- Offer Card 7 (Tuesday, 6/2) -->
-              <div class="offer-card bg-[#fcfcfc] rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm hover:shadow transition-all hidden" data-category="tue">
-                <div class="text-xs">
-                  <h5 class="font-bold text-slate-800 text-[13px] leading-snug">Wolf Wakeup Breakfast | $17.99</h5>
-                  <p class="text-gray-500 text-[11px] leading-relaxed mt-1">Cost is per person. Breakfast is served every morning for at least 3 hours. Gratuity and non-alcoholic beverage included in price. Ages 3 and under eat free with package purchase. Package cannot be combined with other breakfast promotions.</p>
-                </div>
-                <div class="pt-1">
-                  <button onclick="addOfferToReservation('Wolf Wakeup Breakfast', 17.99)" class="bg-[#b45046] hover:bg-[#a04239] text-white font-bold py-1.5 px-4 rounded-full text-[11px] transition-all shadow-sm">
-                    Add to Reservation
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
+          <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider pl-1">Recommended Offers</h3>
+          <div class="flex items-center bg-gray-100 rounded-full p-1 text-[12px] font-semibold">
+            <button id="modePackages" onclick="selectSidecarMode('packages')" class="sidecar-mode flex-1 rounded-full py-1.5 bg-white text-slate-900 shadow-sm transition-all">Packages <span class="text-gray-400 font-medium">7</span></button>
+            <button id="modeRooms" onclick="selectSidecarMode('rooms')" class="sidecar-mode flex-1 rounded-full py-1.5 text-gray-600 hover:text-gray-900 transition-all">Room upgrades</button>
           </div>
         </div>
 
+        <div id="roomUpgradesPanel" class="hidden space-y-3">
+          <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=60" alt="Grand Resort Bear Suite" class="h-32 w-full object-cover">
+            <div class="p-3 space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-[13px] font-bold text-slate-800 leading-snug">Grand Resort Bear Suite (Balcony/Prefab)</h3>
+                <span class="text-[13px] font-bold text-slate-900 whitespace-nowrap">$189</span>
+              </div>
+              <p class="text-[11px] text-gray-500 leading-relaxed">Queen bed in a master bedroom, plus a queen bed and full-size bunks in the main area. Wolf-themed suite with a balcony.</p>
+              <div class="flex items-center justify-between pt-1">
+                <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+                <div class="flex items-center gap-2">
+                  <button onclick="addOfferToCart('Grand Resort Bear Suite')" class="w-8 h-8 rounded-full border border-gray-200 text-gray-500 hover:text-slate-800 hover:bg-gray-50" title="Cart"><i class="fa-solid fa-cart-shopping text-[12px]"></i></button>
+                  <button onclick="selectRoomUpgrade(this, 'Grand Resort Bear Suite', 189)" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full">Select</button>
+                </div>
+              </div>
+              <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">Sleeps 6. Accessible shower available in the matching suite below. Upgrade posts to the guest folio when selected.</div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=60" alt="Accessible Grand Resort Bear Suite" class="h-32 w-full object-cover">
+            <div class="p-3 space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-[13px] font-bold text-slate-800 leading-snug">Grand Resort Bear Suite (Accessible Shower with Balcony)</h3>
+                <span class="text-[13px] font-bold text-slate-900 whitespace-nowrap">$209</span>
+              </div>
+              <p class="text-[11px] text-gray-500 leading-relaxed">Accessible shower with balcony. Queen bed in a private bedroom, plus a queen bed and full-size bunks in the main area.</p>
+              <div class="flex items-center justify-between pt-1">
+                <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+                <div class="flex items-center gap-2">
+                  <button onclick="addOfferToCart('Accessible Grand Resort Bear Suite')" class="w-8 h-8 rounded-full border border-gray-200 text-gray-500 hover:text-slate-800 hover:bg-gray-50" title="Cart"><i class="fa-solid fa-cart-shopping text-[12px]"></i></button>
+                  <button onclick="selectRoomUpgrade(this, 'Accessible Grand Resort Bear Suite', 209)" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full">Select</button>
+                </div>
+              </div>
+              <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">Roll-in shower, balcony access, and the same bunk layout as the standard Grand Resort Bear Suite.</div>
+            </div>
+          </article>
+
+          <p class="text-[10px] font-bold tracking-wider text-gray-400 uppercase px-1 pt-1">Other suites</p>
+
+          <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=60" alt="Family Suite" class="h-32 w-full object-cover">
+            <div class="p-3 space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-[13px] font-bold text-slate-800 leading-snug">Family Suite (Balcony/Prefab)</h3>
+                <span class="text-[13px] font-bold text-slate-900 whitespace-nowrap">$149</span>
+              </div>
+              <p class="text-[11px] text-gray-500 leading-relaxed">One queen bed and a sofa sleeper in the main area, with a balcony.</p>
+              <div class="flex items-center justify-between pt-1">
+                <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+                <div class="flex items-center gap-2">
+                  <button onclick="addOfferToCart('Family Suite')" class="w-8 h-8 rounded-full border border-gray-200 text-gray-500 hover:text-slate-800 hover:bg-gray-50" title="Cart"><i class="fa-solid fa-cart-shopping text-[12px]"></i></button>
+                  <button onclick="selectRoomUpgrade(this, 'Family Suite', 149)" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full">Select</button>
+                </div>
+              </div>
+              <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">Best when the party wants a balcony without the larger Grand Resort layout.</div>
+            </div>
+          </article>
+        </div>
+
+        <div id="packagesPanel" class="space-y-3">
+          <div class="text-[10px] font-bold tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-2.5 py-1.5">RECOMMENDED FOR THIS GUEST</div>
+
+          <article id="birthdayBashOffer" class="bg-white rounded-xl border-2 border-emerald-400 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Birthday Bash</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">The ultimate birthday package for Lauren's stay. Door décor, balloons, pizza for 4, a 7" vanilla cake, and a $40 Paw Points card.</p>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-700 text-right leading-tight whitespace-nowrap">Save up to 23%</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input id="birthdayBashTablet" type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <button onclick="addBirthdayPackage(this, 'Birthday Bash')" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Birthday door decoration and card in the suite</li>
+                <li>Two self-inflate balloons and a paw print balloon bouquet</li>
+                <li>A lodge-crafted large pizza and soda for 4</li>
+                <li>7" double-layer yellow cake with vanilla buttercreme and celebration sprinkles</li>
+                <li>Best Birthday Ever plates, cups, and napkins for 4</li>
+                <li>One $40 Paw Points game card</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Birthday Fun</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">Birthday essentials: décor, balloons, the 7" cake, and a $20 Paw Points card.</p>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500 text-right leading-tight whitespace-nowrap">Save up to 20%</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <button onclick="addBirthdayPackage(this, 'Birthday Fun')" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Birthday door decoration and card in the suite</li>
+                <li>Two self-inflate balloons and a paw print balloon bouquet</li>
+                <li>7" double-layer yellow cake with vanilla buttercreme and celebration sprinkles</li>
+                <li>Best Birthday Ever plates, cups, and napkins for 4</li>
+                <li>One $20 Paw Points game card</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Birthday Basics</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">A smaller celebration: door décor, a card, one balloon, arcade play, and ice cream.</p>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500 text-right leading-tight whitespace-nowrap">Save up to 14%</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <button onclick="addBirthdayPackage(this, 'Birthday Basics')" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Birthday door decoration</li>
+                <li>Birthday card in the suite</li>
+                <li>One mylar balloon</li>
+                <li>One $10 Paw Points game card</li>
+                <li>One single scoop of ice cream</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Wolf Pass</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">Best for kids 8+, or anyone doing 3+ activities.</p>
+              </div>
+              <span class="text-[15px] font-bold text-slate-900 whitespace-nowrap">$79.99</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <div class="flex items-center border border-gray-200 rounded-full overflow-hidden text-gray-600">
+                <button type="button" onclick="changeQty(this, -1)" class="w-7 h-7 hover:bg-gray-50">−</button>
+                <span class="qty w-5 text-center text-[12px] font-semibold text-slate-800">1</span>
+                <button type="button" onclick="changeQty(this, 1)" class="w-7 h-7 hover:bg-gray-50">+</button>
+              </div>
+              <button onclick="addPackageOffer(this, 'Wolf Pass', 79.99)" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">MagiQuest, arcade play, mini golf, bowling, ropes course, and a candy cup. One pass covers the stay.</div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Pup Pass</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">Best for kids under 6 — the Build-A-Bear is the hero.</p>
+              </div>
+              <span class="text-[15px] font-bold text-slate-900 whitespace-nowrap">$49.99</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <div class="flex items-center border border-gray-200 rounded-full overflow-hidden text-gray-600">
+                <button type="button" onclick="changeQty(this, -1)" class="w-7 h-7 hover:bg-gray-50">−</button>
+                <span class="qty w-5 text-center text-[12px] font-semibold text-slate-800">1</span>
+                <button type="button" onclick="changeQty(this, 1)" class="w-7 h-7 hover:bg-gray-50">+</button>
+              </div>
+              <button onclick="addPackageOffer(this, 'Pup Pass', 49.99)" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">Build-A-Bear animal, candy cup, kid's ice cream, and a small arcade card.</div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Adventure Park Pass</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">Unlimited adventures during the stay.</p>
+              </div>
+              <span class="text-[15px] font-bold text-slate-900 whitespace-nowrap">$159.99</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <div class="flex items-center border border-gray-200 rounded-full overflow-hidden text-gray-600">
+                <button type="button" onclick="changeQty(this, -1)" class="w-7 h-7 hover:bg-gray-50">−</button>
+                <span class="qty w-5 text-center text-[12px] font-semibold text-slate-800">1</span>
+                <button type="button" onclick="changeQty(this, 1)" class="w-7 h-7 hover:bg-gray-50">+</button>
+              </div>
+              <button onclick="addPackageOffer(this, 'Adventure Park Pass', 159.99)" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">Ropes course, climbing wall, bowling at Ten Paw Alley, and Howl in One mini golf for the length of the stay.</div>
+          </article>
+
+          <article class="bg-white rounded-xl border border-gray-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-[13px] font-bold text-slate-800">Indoor Cabana</h3>
+                <p class="text-[11px] text-gray-500 leading-relaxed mt-0.5">Rest, retreat, rehydrate, repeat.</p>
+              </div>
+              <span class="text-[15px] font-bold text-slate-900 whitespace-nowrap">$100<span class="text-[10px] font-semibold text-gray-400">/day</span></span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-semibold">
+              <span class="px-2 py-1 rounded-full bg-slate-800 text-white">Today · Dec 14</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100 text-gray-600">Tomorrow · Dec 15</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="toggleOfferDetails(this)" class="text-[12px] font-semibold text-sky-700 hover:underline">Details</button>
+              <label class="text-[11px] text-gray-500 flex items-center gap-1"><input type="checkbox" class="rounded border-gray-300"> Tablet</label>
+              <div class="flex items-center border border-gray-200 rounded-full overflow-hidden text-gray-600">
+                <button type="button" onclick="changeQty(this, -1)" class="w-7 h-7 hover:bg-gray-50">−</button>
+                <span class="qty w-5 text-center text-[12px] font-semibold text-slate-800">1</span>
+                <button type="button" onclick="changeQty(this, 1)" class="w-7 h-7 hover:bg-gray-50">+</button>
+              </div>
+              <button onclick="addPackageOffer(this, 'Indoor Cabana', 100)" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">+ Add</button>
+            </div>
+            <div class="offer-details hidden text-[11px] text-gray-500 leading-relaxed border-t border-gray-100 pt-2">
+              <p class="font-bold text-gray-600 mb-1">What's included</p>
+              Reserved seating for four, bottled water, towels, a TV with cable, and a place to keep valuables while the rest of the party is in the waterpark.
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <div id="agentforceDock" class="shrink-0 bg-white border-t border-gray-200">
+        <button type="button" onclick="toggleAgentforce()" class="w-full flex items-center gap-2 px-3 py-2 hover:bg-gray-50">
+          <img src="agentforce-icon.png" alt="" class="w-5 h-5 shrink-0">
+          <span class="text-[13px] font-bold text-slate-900">Agentforce</span>
+          <i class="fa-regular fa-circle-question text-[11px] text-gray-400"></i>
+          <i id="agentforceChevron" class="fa-solid fa-chevron-up text-[11px] text-gray-500 ml-auto"></i>
+        </button>
+        <div id="agentforcePanel" class="flex flex-col border-t-2 border-[#0b5cab]" style="height: 460px; display: none;">
+          <div class="relative flex-1 min-h-0">
+          <div id="agentThread" class="h-full overflow-y-auto px-3 py-3 space-y-3 text-[13px] text-slate-800">
+            <div id="agentWelcome" class="text-center">
+              <img src="agentforce-hero.png" alt="" class="w-full h-auto">
+              <h3 class="font-bold text-slate-900 text-[15px] mt-1">Let's chat!</h3>
+              <p id="agentIntro" class="text-[12px] text-gray-500 leading-relaxed mt-1 px-2">Hi! I'm your Great Wolf Lodge Internal AI assistant. I can do things like search your Salesforce data or the internet, edit your Salesforce records, and draft or...</p>
+              <button id="agentIntroToggle" onclick="toggleAgentIntro()" class="text-[12px] font-medium text-[#0176d3] mt-1">Show More</button>
+            </div>
+          </div>
+          </div>
+          <div id="agentChips" class="px-3 pt-1 pb-1 space-y-1"></div>
+          <form onsubmit="submitAgentMessage(event)" class="px-3 pb-3">
+            <div class="flex items-center border-2 border-[#0176d3] rounded-md bg-white">
+              <input id="agentInput" type="text" placeholder="Enter your input here..." class="flex-1 px-3 py-2.5 text-[13px] outline-none bg-transparent placeholder:text-gray-400" autocomplete="off">
+              <button type="submit" class="px-3 text-gray-400" title="Send"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+            </div>
+          </form>
+        </div>
       </div>
     </aside>
 
@@ -1081,13 +1140,13 @@
   </div>
 
   <!-- Notification Banner Toast -->
-  <div id="toastNotification" class="hidden fixed bottom-6 left-6 bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-xl flex items-center space-x-3.5 z-50 transform translate-y-20 transition-all duration-300">
-    <div class="bg-emerald-500 p-1 rounded-full w-5 h-5 flex items-center justify-center">
-      <i class="fa-solid fa-check text-white text-[10px]"></i>
+  <div id="toastNotification" class="hidden fixed bottom-6 left-6 z-[80] w-[480px] max-w-[calc(100vw-3rem)] bg-emerald-600 text-white rounded-2xl shadow-[0_18px_50px_rgba(0,0,0,0.35)] ring-4 ring-white flex items-start gap-4 px-5 py-4 opacity-0 transition-opacity duration-200">
+    <div class="bg-white text-emerald-600 rounded-full w-12 h-12 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-check text-2xl"></i>
     </div>
-    <div>
-      <p class="font-bold" id="toastTitle">System Status Updated</p>
-      <p class="text-slate-400 text-[11px]" id="toastMessage">Modification successfully saved in database.</p>
+    <div class="min-w-0 pt-0.5">
+      <p class="font-extrabold text-xl leading-tight" id="toastTitle">System Status Updated</p>
+      <p class="text-white text-base leading-snug mt-1" id="toastMessage">Modification successfully saved in database.</p>
     </div>
   </div>
 
@@ -1154,12 +1213,207 @@
       if (state.salesforceSidecarOpen) {
         // Expand Sidecar with transition
         sidecar.classList.remove('w-0', 'opacity-0', 'pointer-events-none');
-        sidecar.classList.add('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+        sidecar.classList.add('w-full', 'lg:w-[420px]', 'opacity-100', 'border-l');
       } else {
         // Collapse Sidecar smoothly to w-0
         sidecar.classList.add('w-0', 'opacity-0', 'pointer-events-none');
-        sidecar.classList.remove('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+        sidecar.classList.remove('w-full', 'lg:w-[420px]', 'opacity-100', 'border-l');
       }
+    }
+
+    function selectSidecarMode(mode) {
+      const rooms = document.getElementById('roomUpgradesPanel');
+      const packs = document.getElementById('packagesPanel');
+      const roomsBtn = document.getElementById('modeRooms');
+      const packsBtn = document.getElementById('modePackages');
+      const active = 'sidecar-mode flex-1 rounded-full py-1.5 bg-white text-slate-900 shadow-sm transition-all';
+      const idle = 'sidecar-mode flex-1 rounded-full py-1.5 text-gray-600 hover:text-gray-900 transition-all';
+      const showRooms = mode === 'rooms';
+      rooms.classList.toggle('hidden', !showRooms);
+      packs.classList.toggle('hidden', showRooms);
+      roomsBtn.className = showRooms ? active : idle;
+      packsBtn.className = showRooms ? idle : active;
+    }
+
+    function toggleOfferDetails(button) {
+      const details = button.closest('article').querySelector('.offer-details');
+      if (details) details.classList.toggle('hidden');
+    }
+
+    function changeQty(button, delta) {
+      const label = button.parentElement.querySelector('.qty');
+      const next = Math.max(1, (parseInt(label.textContent, 10) || 1) + delta);
+      label.textContent = String(next);
+    }
+
+    function addOfferToCart(name) {
+      showToast('Added to Cart', `${name} was added to the offer cart.`);
+    }
+
+    function selectRoomUpgrade(button, name, price) {
+      if (button.dataset.selected === 'true') return;
+      button.dataset.selected = 'true';
+      button.textContent = 'Selected';
+      button.classList.remove('bg-sky-600', 'hover:bg-sky-700');
+      button.classList.add('bg-emerald-600', 'cursor-default');
+      addOfferToReservation(name, price);
+    }
+
+    function addBirthdayPackage(button, name) {
+      if (button.dataset.added === 'true') return;
+      button.dataset.added = 'true';
+      button.textContent = 'Added';
+      button.classList.add('opacity-70', 'cursor-default');
+      showToast('Package Added', `${name} was added to ${state.guestData.name}'s reservation. The lodge confirms the package price.`);
+    }
+
+    const agentChat = { open: false, stage: 'start', introOpen: false };
+
+    function toggleAgentforce() {
+      agentChat.open = !agentChat.open;
+      document.getElementById('agentforcePanel').style.display = agentChat.open ? 'flex' : 'none';
+      const chevron = document.getElementById('agentforceChevron');
+      chevron.classList.toggle('fa-chevron-up', !agentChat.open);
+      chevron.classList.toggle('fa-chevron-down', agentChat.open);
+      document.getElementById('agentforceDock').classList.toggle('shadow-[0_-10px_28px_rgba(0,0,0,0.16)]', agentChat.open);
+      if (agentChat.open) setAgentChips([]);
+    }
+
+    function toggleAgentIntro() {
+      const intro = document.getElementById('agentIntro');
+      const toggle = document.getElementById('agentIntroToggle');
+      agentChat.introOpen = !agentChat.introOpen;
+      intro.textContent = agentChat.introOpen
+        ? "Hi! I'm your Great Wolf Lodge Internal AI assistant. I can do things like search your Salesforce data or the internet, edit your Salesforce records, and draft or revise what to say to the guest. For Lauren Bailey, I can go past the Birthday Bash details and check cake sizes and flavors for December 14."
+        : "Hi! I'm your Great Wolf Lodge Internal AI assistant. I can do things like search your Salesforce data or the internet, edit your Salesforce records, and draft or...";
+      toggle.textContent = agentChat.introOpen ? 'Show Less' : 'Show More';
+    }
+
+    function setAgentChips() {
+      document.getElementById('agentChips').innerHTML = '';
+    }
+
+    function escapeAgentText(value) {
+      return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function appendAgentBubble(role, html) {
+      const thread = document.getElementById('agentThread');
+      const welcome = document.getElementById('agentWelcome');
+      if (welcome) welcome.classList.add('hidden');
+      const row = document.createElement('div');
+      if (role === 'user') {
+        row.className = 'flex justify-end items-start gap-2';
+        row.innerHTML = `<div class="max-w-[80%] text-[12px] text-slate-800 leading-relaxed pt-1 text-right">${html}</div>
+          <span class="w-7 h-7 rounded-md bg-slate-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0">JH</span>`;
+      } else {
+        row.className = 'w-full';
+        row.innerHTML = `<div class="bg-[#f4f6f9] rounded-lg px-3 py-3 text-[13px] leading-relaxed text-slate-800">
+            <div class="flex items-start gap-2.5">
+              <img src="agentforce-avatar.png" alt="" class="w-8 h-8 rounded-md shrink-0">
+              <div class="min-w-0 flex-1">${html}</div>
+            </div>
+            <div class="flex items-center justify-end gap-3 text-gray-500 text-[13px] mt-2">
+              <button type="button" class="hover:text-gray-700" onclick="showToast('Feedback', 'Marked helpful.')"><i class="fa-regular fa-thumbs-up"></i></button>
+              <button type="button" class="hover:text-gray-700" onclick="showToast('Feedback', 'Marked not helpful.')"><i class="fa-regular fa-thumbs-down"></i></button>
+              <button type="button" class="hover:text-gray-700" onclick="showToast('Copied', 'Reply copied for the guest conversation.')"><i class="fa-regular fa-clipboard"></i></button>
+            </div>
+          </div>`;
+      }
+      thread.appendChild(row);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function bashInclusions() {
+      return `<p class="mb-2">The "Birthday Bash" is the birthday package on Lauren Bailey's reservation at Great Wolf Lodge Grapevine. It includes:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Birthday door decoration and a card in the suite.</li>
+          <li>Two self-inflate balloons and a paw print balloon bouquet.</li>
+          <li>A lodge-crafted large pizza and soda for 4.</li>
+          <li>A 7" double-layer yellow cake with vanilla buttercreme and celebration sprinkles.</li>
+          <li>Best Birthday Ever plates, cups, and napkins for 4.</li>
+          <li>One $40 Paw Points game card.</li>
+        </ul>
+        <p class="mt-3">The cake in the package is that 7" vanilla cake. I can check other sizes and flavors for December 14 if the guest wants a different cake.</p>`;
+    }
+
+    function cakeInventory() {
+      return `<p class="mb-1">Cake inventory for <strong>December 14, 2026</strong>:</p>
+        <ul class="list-disc pl-4 space-y-0.5">
+          <li>Large chocolate cake: 2</li>
+          <li>Large vanilla cake: 1</li>
+          <li>Small chocolate cake: 3</li>
+          <li>Small vanilla cake: 2</li>
+        </ul>
+        <p class="mt-2">A 12-inch chocolate cake is in stock. The Birthday Bash still includes its own 7" vanilla cake. I can reserve the 12-inch chocolate as an extra bakery order.</p>`;
+    }
+
+    function replyToAgent(text) {
+      const lower = text.toLowerCase();
+      if (agentChat.stage === 'needMessage') {
+        agentChat.stage = 'done';
+        setAgentChips([]);
+        return `Noted. Extra bakery order for Lauren Bailey: a 12-inch chocolate cake on December 14, message "${escapeAgentText(text)}". Birthday Bash still includes the 7" vanilla cake, pizza for 4, décor, and the $40 Paw Points card. Add Birthday Bash from Recommended Offers, and tell Lauren the chocolate cake is reserved.`;
+      }
+      if (/12|chocolate|reserve|order the/.test(lower) && agentChat.stage !== 'start') {
+        agentChat.stage = 'needMessage';
+        setAgentChips(['Happy Birthday Tommy!']);
+        return 'The 12-inch chocolate cake is available for December 14. What should the birthday message say?';
+      }
+      if (agentChat.stage === 'offeredCheck' && /^(yes|yeah|yep|please|check|ok|okay)|december|12\/14|14th/.test(lower)) {
+        agentChat.stage = 'showedInventory';
+        setAgentChips(['Reserve the 12-inch chocolate cake']);
+        return cakeInventory();
+      }
+      if (/size|flavor|larger|different cake|what do we have|what cake/.test(lower)) {
+        if (/december|12\/14|14th/.test(lower)) {
+          agentChat.stage = 'showedInventory';
+          setAgentChips(['Reserve the 12-inch chocolate cake']);
+          return cakeInventory();
+        }
+        agentChat.stage = 'offeredCheck';
+        setAgentChips(['Yes, check December 14']);
+        return 'Birthday Bash includes one 7" double-layer yellow cake with vanilla buttercreme and sprinkles. It does not include a choice of sizes or flavors. I can check the bakery for December 14 if Lauren wants a different cake.';
+      }
+      if (/includ|bash|birthday package|what does/.test(lower)) {
+        setAgentChips(['The guest wants a larger chocolate cake. What do we have for December 14?']);
+        return bashInclusions();
+      }
+      setAgentChips(['The guest wants a larger chocolate cake. What do we have for December 14?']);
+      return "The Birthday Bash details are already on the offer. I can check a different cake for December 14, including a larger chocolate cake.";
+    }
+
+    function sendAgentTurn(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      if (!agentChat.open) toggleAgentforce();
+      appendAgentBubble('user', escapeAgentText(cleaned));
+      const pending = document.createElement('div');
+      pending.id = 'agentTyping';
+      pending.className = 'flex items-center gap-2';
+      pending.innerHTML = '<img src="agentforce-avatar.png" alt="" class="w-8 h-8 rounded-md"><span class="tracking-[0.35em] text-violet-500 text-[10px]">◆◆◆</span>';
+      document.getElementById('agentThread').appendChild(pending);
+      setTimeout(() => {
+        pending.remove();
+        appendAgentBubble('agent', replyToAgent(cleaned));
+      }, 700);
+    }
+
+    function submitAgentMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('agentInput');
+      const text = input.value;
+      input.value = '';
+      sendAgentTurn(text);
+    }
+
+    function addPackageOffer(button, name, unitPrice) {
+      if (button.dataset.added === 'true') return;
+      const qty = parseInt(button.closest('article').querySelector('.qty').textContent, 10) || 1;
+      button.dataset.added = 'true';
+      button.textContent = 'Added';
+      button.classList.add('opacity-70', 'cursor-default');
+      addOfferToReservation(qty > 1 ? `${name} x${qty}` : name, unitPrice * qty);
     }
 
     // Dynamic filtering for Recommended Upsell Offers tabs
@@ -1209,21 +1463,24 @@
       );
     }
 
-    // Interactive Salesforce NBA completes
-    function completeNbaAction(cardId, actionTitle) {
-      const card = document.getElementById(cardId);
-      card.style.opacity = '0.5';
-      card.style.pointerEvents = 'none';
-      
-      // Update Complete Button state inside card
-      const button = card.querySelector('button');
-      if (button) {
-        button.className = "w-full py-2 bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold rounded-full text-xs cursor-not-allowed";
-        button.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Completed`;
+    function sendBirthdayRecommendation(channel) {
+      selectSidecarMode('packages');
+      const offer = document.getElementById('birthdayBashOffer');
+      const note = document.getElementById('birthdaySendNote');
+      if (channel === 'tablet') {
+        document.getElementById('birthdayBashTablet').checked = true;
       }
-      
-      // Trigger Salesforce custom Toast
-      showToast('Action Completed', `"${actionTitle}" next best action closed successfully in Salesforce.`);
+      offer.classList.remove('offer-highlight');
+      void offer.offsetWidth;
+      offer.classList.add('offer-highlight');
+      note.classList.remove('hidden');
+      if (channel === 'tablet') {
+        note.textContent = 'On the check-in tablet for Lauren to review before she says yes.';
+        showToast('Info sent to tablet', 'Birthday Bash details are on the check-in tablet. Lauren can review them before saying yes to the purchase.');
+      } else {
+        note.textContent = 'Texted to (225) 978-2398 for Lauren to review before she says yes.';
+        showToast('Info sent to guest phone', 'Birthday Bash details were texted to Lauren Bailey at (225) 978-2398 so she can review them before saying yes.');
+      }
     }
 
     // Toggle overview collapsible section
@@ -1511,10 +1768,10 @@
       const sidecar = document.getElementById('salesforceSidecar');
       if (state.salesforceSidecarOpen) {
         sidecar.classList.remove('w-0', 'opacity-0', 'pointer-events-none');
-        sidecar.classList.add('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+        sidecar.classList.add('w-full', 'lg:w-[420px]', 'opacity-100', 'border-l');
       } else {
         sidecar.classList.add('w-0', 'opacity-0', 'pointer-events-none');
-        sidecar.classList.remove('w-full', 'lg:w-[350px]', 'opacity-100', 'border-l');
+        sidecar.classList.remove('w-full', 'lg:w-[420px]', 'opacity-100', 'border-l');
       }
     };
 
@@ -1541,20 +1798,14 @@
       titleEl.innerText = title;
       msgEl.innerText = message;
 
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.remove('translate-y-20');
-        toast.classList.add('translate-y-0');
-      }, 50);
+      clearTimeout(toast._hide);
+      toast.classList.remove('hidden', 'opacity-0');
+      toast.style.opacity = '1';
 
-      // Auto-hide after 4 seconds
-      setTimeout(() => {
-        toast.classList.remove('translate-y-0');
-        toast.classList.add('translate-y-20');
-        setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 300);
-      }, 4000);
+      toast._hide = setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.classList.add('hidden'), 220);
+      }, 6000);
     }
   </script>
 </body>

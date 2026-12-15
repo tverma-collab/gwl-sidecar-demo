@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest tablet · Birthday Bash</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pms: { deep: '#1a3a5c', accentHover: '#122c48' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: Inter, sans-serif; }
+    #tabletScreen::-webkit-scrollbar { width: 0; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#eef1f4] text-[#1e293b] flex flex-col items-center justify-center px-4 py-8">
+
+  <p class="text-[12px] font-semibold tracking-wide text-slate-500 uppercase mb-4">Front desk guest tablet</p>
+
+  <div class="relative bg-[#1c1c1e] rounded-[42px] p-3 shadow-[0_30px_80px_rgba(15,23,42,0.35)]">
+    <div class="absolute left-0 top-28 w-1 h-10 bg-[#3a3a3c] rounded-r"></div>
+    <div class="absolute right-0 top-36 w-1 h-16 bg-[#3a3a3c] rounded-l"></div>
+    <div class="relative bg-black rounded-[32px] p-[10px]">
+      <div class="absolute left-1/2 -translate-x-1/2 top-[14px] w-2.5 h-2.5 rounded-full bg-[#1c1c1e] ring-2 ring-[#2c2c2e] z-20"></div>
+      <div class="w-[min(1080px,92vw)] h-[min(740px,82vh)] bg-white rounded-[24px] overflow-hidden flex flex-col relative">
+
+        <div id="tabletScreen" class="flex-1 overflow-y-auto">
+          <header class="bg-pms-deep text-white px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-full border-2 border-white/80 flex items-center justify-center font-black text-[11px]">G</div>
+              <div class="leading-tight">
+                <p class="font-semibold text-sm tracking-wide">Great Wolf Lodge</p>
+                <p class="text-[11px] text-blue-200">Birthday package</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-blue-100">Review this before you decide</p>
+          </header>
+
+          <img src="tablet-assets/hero-pizza.jpg" alt="Kids celebrating with pizza at Great Wolf Lodge" class="w-full h-52 object-cover">
+
+          <div class="px-6 pt-5 pb-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-[0.14em] text-emerald-700 uppercase">Birthday package</p>
+                <h1 class="text-[28px] font-extrabold text-slate-900 leading-tight mt-1">Birthday Bash</h1>
+                <p class="text-[15px] text-slate-600 mt-1">Save up to 23% on the ultimate birthday celebration</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[13px] text-slate-500">Starts at</p>
+                <p class="text-[26px] font-extrabold text-slate-900 leading-none">$89.99</p>
+                <p class="text-[11px] text-slate-500 mt-1">per package</p>
+              </div>
+            </div>
+            <p class="text-[12px] text-slate-500 mt-3">Tax not included. Packages subject to availability.</p>
+          </div>
+
+          <section class="px-6 pb-6">
+            <h2 class="text-[13px] font-bold uppercase tracking-wider text-slate-500 mb-3">What's included</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/party-table.jpg" alt="Birthday decorations set up for a celebration" class="h-32 w-full object-cover object-top">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">Birthday door decoration and card in suite</p>
+              </article>
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/balloons.jpg" alt="A bunch of colorful birthday balloons" class="h-32 w-full object-cover">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">Two self-inflate balloons and paw print balloon bouquet</p>
+              </article>
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/hero-pizza.jpg" alt="Kids sharing a meal at Great Wolf Lodge" class="h-32 w-full object-cover object-[center_40%]">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">One $30 Hungry as a Wolf dining credit</p>
+              </article>
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/cupcakes.jpg" alt="A birthday cupcake with frosting and sprinkles" class="h-32 w-full object-cover">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">One box of birthday themed cupcakes (12 per box)</p>
+              </article>
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/party-table.jpg" alt="Birthday table set with plates, cups, and napkins" class="h-32 w-full object-cover object-[center_62%]">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">Best Birthday Ever themed plates, cups and napkins for 4</p>
+              </article>
+              <article class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <img src="tablet-assets/lodge-play.jpg" alt="A child playing at Great Wolf Lodge" class="h-32 w-full object-cover object-[center_30%]">
+                <p class="p-3 text-[13px] font-semibold text-slate-800 leading-snug">One $40 Paw Points game card</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="px-6 pb-6">
+            <h2 class="text-[18px] font-extrabold text-slate-900">Add a Birthday Bash Package to Your Next Stay!</h2>
+            <div class="grid grid-cols-3 gap-3 mt-3">
+              <div class="rounded-xl bg-[#e7eef6] p-4">
+                <p class="text-[11px] font-bold text-pms-deep uppercase tracking-wider">1</p>
+                <p class="font-bold text-slate-900 mt-1">Plan Your Stay</p>
+                <p class="text-[13px] text-slate-600 mt-1 leading-snug">Select dates, number of guests and your favorite suite.</p>
+              </div>
+              <div class="rounded-xl bg-[#e7eef6] p-4">
+                <p class="text-[11px] font-bold text-pms-deep uppercase tracking-wider">2</p>
+                <p class="font-bold text-slate-900 mt-1">Find and Add</p>
+                <p class="text-[13px] text-slate-600 mt-1 leading-snug">Find the BIRTHDAY BASH package in the BIRTHDAYS tab and add it.</p>
+              </div>
+              <div class="rounded-xl bg-[#e7eef6] p-4">
+                <p class="text-[11px] font-bold text-pms-deep uppercase tracking-wider">3</p>
+                <p class="font-bold text-slate-900 mt-1">Have Fun!</p>
+                <p class="text-[13px] text-slate-600 mt-1 leading-snug">Get excited and we'll see you at the lodge!</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="px-6 pb-6">
+            <h2 class="text-[13px] font-bold uppercase tracking-wider text-slate-500 mb-3">Other Deals and Packages You May Also Like</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <article class="border border-gray-200 rounded-xl p-4">
+                <img src="tablet-assets/balloons-cake.jpg" alt="Kids at a Great Wolf Lodge birthday with balloons and cake" class="h-28 w-full object-cover rounded-lg mb-3">
+                <p class="text-[11px] font-bold text-emerald-700">Birthday</p>
+                <h3 class="font-extrabold text-slate-900">Birthday Fun</h3>
+                <p class="text-[13px] font-semibold text-slate-700 mt-1">Save up to 20% on all the birthday essentials</p>
+                <p class="text-[13px] text-slate-600 mt-1 leading-snug">With cupcakes, balloons, door decoration, and more, this package includes everything you need for memorable day.</p>
+                <p class="text-[12px] text-slate-500 mt-2">Best for: family, children, toddlers</p>
+              </article>
+              <article class="border border-gray-200 rounded-xl p-4">
+                <img src="tablet-assets/lodge-play.jpg" alt="A child at a lodge activity" class="h-28 w-full object-cover rounded-lg mb-3 object-[center_20%]">
+                <p class="text-[11px] font-bold text-emerald-700">Birthday</p>
+                <h3 class="font-extrabold text-slate-900">Birthday Basics</h3>
+                <p class="text-[13px] font-semibold text-slate-700 mt-1">Save up to 14% on some birthday delights</p>
+                <p class="text-[13px] text-slate-600 mt-1 leading-snug">Give your child a birthday to remember with this package that includes an arcade game card, their own special balloon and more.</p>
+                <p class="text-[12px] text-slate-500 mt-2">Best for: family, children, toddlers</p>
+              </article>
+            </div>
+          </section>
+
+          <footer class="px-6 pb-8 text-[12px] text-slate-500 leading-relaxed">
+            <p>1700 Nations Drive Gurnee, IL 60031, USA</p>
+            <p>844.482.9653</p>
+          </footer>
+        </div>
+
+        <div id="decisionBar" class="shrink-0 border-t border-gray-200 bg-white px-5 py-3 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[12px] text-slate-500">Birthday Bash · starts at $89.99 per package</p>
+            <p class="text-[11px] text-slate-400">Tax not included. The front desk adds it only if you say yes.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="decide(false)" class="px-4 py-2.5 rounded-full border border-slate-300 text-slate-700 text-[13px] font-bold">Not this time</button>
+            <button type="button" onclick="decide(true)" class="px-5 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-[13px] font-bold">Yes, add Birthday Bash</button>
+          </div>
+        </div>
+
+        <div id="decisionResult" class="hidden absolute inset-0 bg-white/95 flex items-center justify-center p-10">
+          <div class="max-w-md text-center">
+            <div id="resultIcon" class="mx-auto w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center text-3xl"></div>
+            <h2 id="resultTitle" class="text-2xl font-extrabold text-slate-900 mt-4"></h2>
+            <p id="resultBody" class="text-[15px] text-slate-600 mt-2 leading-relaxed"></p>
+            <button type="button" onclick="resetDecision()" class="mt-6 text-[13px] font-bold text-pms-deep underline">Review the package again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function decide(yes) {
+      const icon = document.getElementById('resultIcon');
+      const title = document.getElementById('resultTitle');
+      const body = document.getElementById('resultBody');
+      if (yes) {
+        icon.className = 'mx-auto w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center text-3xl';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+        title.textContent = 'Birthday Bash is added';
+        body.textContent = 'The front desk will put Birthday Bash on your stay. It starts at $89.99 per package. Tax is not included, and the package is subject to availability.';
+      } else {
+        icon.className = 'mx-auto w-16 h-16 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-3xl';
+        icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        title.textContent = 'No problem';
+        body.textContent = 'You can still add Birthday Bash later. Find it in the Birthdays tab when you plan a stay, or ask the front desk.';
+      }
+      document.getElementById('decisionResult').classList.remove('hidden');
+    }
+    function resetDecision() {
+      document.getElementById('decisionResult').classList.add('hidden');
+      document.getElementById('tabletScreen').scrollTop = 0;
+    }
+  </script>
+</body>
+</html>
